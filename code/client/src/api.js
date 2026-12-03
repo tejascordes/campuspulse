@@ -377,6 +377,15 @@ export const postsApi = {
     const res = await apiClient.post(`/api/comments/${commentId}/upvote`)
     return res.data
   },
+  reportContent: async (reportData) => {
+    const localRes = mockStore.reportContent(reportData || {})
+    try {
+      const res = await apiClient.post('/api/reports', reportData)
+      return res.data
+    } catch {
+      return localRes
+    }
+  },
 }
 
 export const eventsApi = {
@@ -523,12 +532,33 @@ export const adminApi = {
     }
   },
   deletePost: async (postId) => {
+    const localRes = mockStore.deletePost(postId)
     try {
       const res = await apiClient.delete(`/api/admin/posts/${postId}`)
       return res.data
     } catch {
-      return mockStore.deletePost(postId)
+      return localRes
     }
+  },
+  deleteComment: async (commentId, postId = null) => {
+    return mockStore.deleteComment(commentId, postId)
+  },
+  getReports: async () => {
+    try {
+      const res = await apiClient.get('/api/admin/reports')
+      const apiReports = Array.isArray(res.data) ? res.data : []
+      const localReports = mockStore.getReports()
+      const merged = [...localReports]
+      for (const r of apiReports) {
+        if (!merged.some((m) => m.id === r.id)) merged.push(r)
+      }
+      return merged
+    } catch {
+      return mockStore.getReports()
+    }
+  },
+  resolveReport: async (reportId, action = 'DISMISS') => {
+    return mockStore.resolveReport(reportId, action)
   },
   getStats: async () => {
     try {

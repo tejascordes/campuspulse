@@ -12,12 +12,16 @@ import {
   Loader2,
   ChevronRight,
   Sparkles,
+  Flag,
+  MessageSquare,
 } from 'lucide-react'
 import { adminApi, postsApi, societiesApi } from '../api.js'
 
 export default function AdminView({ user: _user }) {
-  const [activeTab, setActiveTab] = useState('approvals') // 'approvals' | 'moderation' | 'societies'
+  const [activeTab, setActiveTab] = useState('approvals') // 'approvals' | 'reports' | 'moderation' | 'societies'
   const [applications, setApplications] = useState([])
+  const [reports, setReports] = useState([])
+  const [reportFilter, setReportFilter] = useState('PENDING') // 'PENDING' | 'ALL'
   const [posts, setPosts] = useState([])
   const [societies, setSocieties] = useState([])
   const [stats, setStats] = useState(null)
@@ -33,13 +37,15 @@ export default function AdminView({ user: _user }) {
   const loadAdminData = useCallback(async () => {
     setLoading(true)
     try {
-      const [appsData, postsData, socsData, statsData] = await Promise.all([
+      const [appsData, reportsData, postsData, socsData, statsData] = await Promise.all([
         adminApi.getPendingSocieties(),
+        adminApi.getReports(),
         postsApi.getPosts(),
         societiesApi.getSocieties(),
         adminApi.getStats(),
       ])
       setApplications(appsData || [])
+      setReports(reportsData || [])
       setPosts(postsData || [])
       setSocieties(socsData || [])
       setStats(statsData || null)
@@ -94,12 +100,32 @@ export default function AdminView({ user: _user }) {
     }
   }
 
+  const handleResolveReport = async (report, action) => {
+    setActionLoading(report.id)
+    try {
+      await adminApi.resolveReport(report.id, action)
+      showToast(
+        action === 'DELETE_TARGET'
+          ? `✓ ${report.target_type === 'COMMENT' ? 'Comment' : 'Post'} deleted & report resolved.`
+          : '✓ Report dismissed.'
+      )
+      loadAdminData()
+    } catch (e) {
+      console.error('Resolve report failed:', e)
+    } finally {
+      setActionLoading(null)
+    }
+  }
+
   const pendingApps = applications.filter((a) => a.status === 'PENDING')
+  const pendingReports = reports.filter((r) => r.status === 'PENDING')
+  const visibleReports = reportFilter === 'PENDING' ? pendingReports : reports
 
   const tabs = [
-    { id: 'approvals', label: 'Society Approvals', count: pendingApps.length, icon: Building2 },
-    { id: 'moderation', label: 'Post Moderation', count: posts.length, icon: Layers },
-    { id: 'societies', label: 'Active Societies', count: societies.length, icon: Users },
+    { id: 'approvals', label: 'Approvals', count: pendingApps.length, icon: Building2 },
+    { id: 'reports', label: 'Reported Content', count: pendingReports.length, icon: Flag },
+    { id: 'moderation', label: 'Posts', count: posts.length, icon: Layers },
+    { id: 'societies', label: 'Societies', count: societies.length, icon: Users },
   ]
 
   return (
@@ -184,9 +210,9 @@ export default function AdminView({ user: _user }) {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10, marginBottom: 20 }}>
           {[
             { label: 'Pending Approvals', value: pendingApps.length, highlight: pendingApps.length > 0 },
+            { label: 'Reported Items', value: pendingReports.length, highlight: pendingReports.length > 0 },
             { label: 'Approved Societies', value: societies.length, highlight: false },
             { label: 'Campus Buzz Posts', value: posts.length, highlight: false },
-            { label: 'Total Events', value: stats?.total_events || 6, highlight: false },
           ].map((item) => (
             <div
               key={item.label}
@@ -259,8 +285,18 @@ export default function AdminView({ user: _user }) {
                       padding: '1px 7px',
                       borderRadius: '9999px',
                       fontWeight: 800,
-                      backgroundColor: isActive ? (tab.id === 'approvals' && pendingApps.length > 0 ? '#FF385C' : '#000000') : '#F0F0F0',
-                      color: isActive ? '#FFFFFF' : '#717171',
+                    backgroundColor: isActive
+                      ? ((tab.id === 'approvals' && pendingApps.length > 0) || (tab.id === 'reports' && pendingReports.length > 0)
+                          ? '#FF385C'
+                          : '#000000')
+                      : ((tab.id === 'reports' && pendingReports.length > 0) || (tab.id === 'approvals' && pendingApps.length > 0)
+                          ? '#FFF5F5'
+                          : '#F0F0F0'),
+                    color: isActive
+                      ? '#FFFFFF'
+                      : ((tab.id === 'reports' && pendingReports.length > 0) || (tab.id === 'approvals' && pendingApps.length > 0)
+                          ? '#FF385C'
+                          : '#717171'),
                     }}
                   >
                     {tab.count}
@@ -421,6 +457,199 @@ export default function AdminView({ user: _user }) {
                     </div>
                   </div>
                 ))}
+              </div>
+            )}
+          </div>
+        ) : activeTab === 'reports' ? (
+          /* Tab 2: Reported Posts & Comments Review Queue */
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
+              <span style={{ fontSize: 12, fontWeight: 700, color: '#4B5563' }}>
+                Review reported posts and discussion comments
+              </span>
+              <div style={{ display: 'inline-flex', gap: 4, padding: 3, borderRadius: '9999px', backgroundColor: '#F3F4F6' }}>
+                {[
+                  { id: 'PENDING', label: `Pending (${pendingReports.length})` },
+                  { id: 'ALL', label: `All (${reports.length})` },
+                ].map((f) => {
+                  const active = reportFilter === f.id
+                  return (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => setReportFilter(f.id)}
+                      style={{
+                        padding: '4px 12px',
+                        borderRadius: '9999px',
+                        border: 'none',
+                        backgroundColor: active ? '#222222' : 'transparent',
+                        color: active ? '#FFFFFF' : '#6B7280',
+                        fontSize: 11.5,
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                      }}
+                    >
+                      {f.label}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+
+            {visibleReports.length === 0 ? (
+              <div
+                className="surface-card"
+                style={{
+                  padding: 32,
+                  textAlign: 'center',
+                  border: '1px solid #DDDDDD',
+                  backgroundColor: '#FFFFFF',
+                }}
+              >
+                <CheckCircle2 size={36} style={{ color: '#10B981', margin: '0 auto 10px' }} />
+                <h3 style={{ fontSize: 16, fontWeight: 800, color: '#222222', margin: 0 }}>
+                  No Reported Content Here
+                </h3>
+                <p style={{ fontSize: 13, color: '#717171', margin: '6px 0 0' }}>
+                  When users flag a post or comment in Campus Buzz or Discussions, it will appear here for review.
+                </p>
+              </div>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                {visibleReports.map((rep) => {
+                  const isPending = rep.status === 'PENDING'
+                  const isComment = rep.target_type === 'COMMENT'
+                  return (
+                    <div
+                      key={rep.id}
+                      className="surface-card"
+                      style={{
+                        padding: 18,
+                        border: isPending ? '1.5px solid #FECDD3' : '1px solid #DDDDDD',
+                        backgroundColor: '#FFFFFF',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 10,
+                      }}
+                    >
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                          <span
+                            style={{
+                              fontSize: 10,
+                              fontWeight: 800,
+                              padding: '2px 8px',
+                              borderRadius: '9999px',
+                              backgroundColor: isComment ? '#EFF6FF' : '#FFF5F5',
+                              color: isComment ? '#2563EB' : '#FF385C',
+                              border: `1px solid ${isComment ? '#BFDBFE' : '#FECDD3'}`,
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: 4,
+                            }}
+                          >
+                            {isComment ? <MessageSquare size={10} /> : <Layers size={10} />}
+                            {isComment ? 'COMMENT REPORT' : 'POST REPORT'}
+                          </span>
+                          <span
+                            style={{
+                              fontSize: 10.5,
+                              fontWeight: 700,
+                              padding: '2px 8px',
+                              borderRadius: '9999px',
+                              backgroundColor: '#FEF3C7',
+                              color: '#92400E',
+                            }}
+                          >
+                            {rep.reason}
+                          </span>
+                          <span
+                            style={{
+                              fontSize: 10,
+                              fontWeight: 700,
+                              padding: '2px 8px',
+                              borderRadius: '9999px',
+                              backgroundColor: isPending ? '#FEE2E2' : rep.status === 'RESOLVED' ? '#ECFDF5' : '#F3F4F6',
+                              color: isPending ? '#B91C1C' : rep.status === 'RESOLVED' ? '#047857' : '#4B5563',
+                            }}
+                          >
+                            {rep.status}
+                          </span>
+                        </div>
+                        <span style={{ fontSize: 11, color: '#717171', display: 'flex', alignItems: 'center', gap: 4 }}>
+                          <Clock size={12} /> {new Date(rep.created_at).toLocaleString()}
+                        </span>
+                      </div>
+
+                      {/* Target Content Preview */}
+                      <div style={{ padding: '10px 14px', borderRadius: 10, backgroundColor: '#F9FAFB', border: '1px solid #E5E7EB' }}>
+                        <p style={{ fontSize: 11, fontWeight: 700, color: '#6B7280', margin: '0 0 4px' }}>
+                          Author: <span style={{ color: '#222222' }}>{rep.target_author}</span>
+                          {isComment && rep.target_title ? ` · On post "${rep.target_title}"` : ''}
+                        </p>
+                        {!isComment && rep.target_title && (
+                          <h4 style={{ fontSize: 13.5, fontWeight: 800, color: '#222222', margin: '0 0 3px' }}>
+                            {rep.target_title}
+                          </h4>
+                        )}
+                        <p style={{ fontSize: 12.5, color: '#374151', margin: 0, lineHeight: 1.45 }}>
+                          {rep.target_content || '(Content unavailable)'}
+                        </p>
+                      </div>
+
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+                        <div style={{ fontSize: 11.5, color: '#717171' }}>
+                          Reported by <strong style={{ color: '#222222' }}>{rep.reporter_name}</strong> ({rep.reporter_email})
+                          {rep.details ? ` — "${rep.details}"` : ''}
+                          {rep.action_taken ? ` · ${rep.action_taken}` : ''}
+                        </div>
+
+                        {isPending && (
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                            <button
+                              type="button"
+                              onClick={() => handleResolveReport(rep, 'DISMISS')}
+                              disabled={actionLoading === rep.id}
+                              style={{
+                                padding: '7px 14px',
+                                borderRadius: '9999px',
+                                fontSize: 12,
+                                fontWeight: 700,
+                                backgroundColor: '#FFFFFF',
+                                color: '#4B5563',
+                                border: '1px solid #DDDDDD',
+                                cursor: 'pointer',
+                              }}
+                            >
+                              Dismiss
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleResolveReport(rep, 'DELETE_TARGET')}
+                              disabled={actionLoading === rep.id}
+                              style={{
+                                padding: '7px 14px',
+                                borderRadius: '9999px',
+                                fontSize: 12,
+                                fontWeight: 700,
+                                backgroundColor: '#FF385C',
+                                color: '#FFFFFF',
+                                border: 'none',
+                                cursor: 'pointer',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: 5,
+                              }}
+                            >
+                              <Trash2 size={13} />
+                              <span>{isComment ? 'Delete Comment' : 'Delete Post'}</span>
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )
+                })}
               </div>
             )}
           </div>

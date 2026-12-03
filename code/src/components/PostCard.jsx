@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { ChevronUp, MessageSquare } from 'lucide-react'
+import { ChevronUp, MessageSquare, Flag } from 'lucide-react'
 import { postsApi } from '../api.js'
 import PostDiscussionModal from './PostDiscussionModal.jsx'
+import ReportModal from './ReportModal.jsx'
 
 function timeAgo(dateStr) {
   if (!dateStr) return ''
@@ -45,6 +46,8 @@ export default function PostCard({ post, user }) {
   const [voted, setVoted] = useState(false)
   const [upvoting, setUpvoting] = useState(false)
   const [showDiscussion, setShowDiscussion] = useState(false)
+  const [showReportModal, setShowReportModal] = useState(false)
+  const [reported, setReported] = useState(false)
   const [commentCount, setCommentCount] = useState(post.comment_count ?? 0)
 
   const handleUpvote = async (e) => {
@@ -197,28 +200,56 @@ export default function PostCard({ post, user }) {
               <span>{upvotes}</span>
             </button>
 
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation()
-                setShowDiscussion(true)
-              }}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 5,
-                color: '#717171',
-                fontSize: 13,
-                background: 'none',
-                border: 'none',
-                cursor: 'pointer',
-                padding: '4px 8px',
-                borderRadius: 8,
-              }}
-            >
-              <MessageSquare size={14} />
-              <span>{commentCount}</span>
-            </button>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  setShowReportModal(true)
+                }}
+                title="Report this post"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 4,
+                  color: reported ? '#FF385C' : '#9CA3AF',
+                  fontSize: 12,
+                  fontWeight: 600,
+                  background: reported ? '#FFF5F5' : 'none',
+                  border: reported ? '1px solid #FECDD3' : '1px solid transparent',
+                  cursor: 'pointer',
+                  padding: '4px 8px',
+                  borderRadius: 9999,
+                  transition: 'all 0.15s ease',
+                }}
+              >
+                <Flag size={13} />
+                <span>{reported ? 'Reported' : 'Report'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  setShowDiscussion(true)
+                }}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 5,
+                  color: '#717171',
+                  fontSize: 13,
+                  background: 'none',
+                  border: 'none',
+                  cursor: 'pointer',
+                  padding: '4px 8px',
+                  borderRadius: 8,
+                }}
+              >
+                <MessageSquare size={14} />
+                <span>{commentCount}</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -230,6 +261,20 @@ export default function PostCard({ post, user }) {
         isOpen={showDiscussion}
         onClose={() => setShowDiscussion(false)}
         onCommentAdded={() => setCommentCount((c) => c + 1)}
+      />
+
+      {/* Report Post Modal */}
+      <ReportModal
+        isOpen={showReportModal}
+        onClose={() => setShowReportModal(false)}
+        targetType="POST"
+        targetId={post.id}
+        postId={post.id}
+        targetTitle={post.title}
+        targetContent={post.description}
+        targetAuthor={post.society_name}
+        user={user}
+        onSubmitted={() => setReported(true)}
       />
     </>
   )

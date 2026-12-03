@@ -754,6 +754,25 @@ const SEED_FLAIR_REQUESTS = [
   },
 ]
 
+const SEED_REPORTS = [
+  {
+    id: 901,
+    target_type: "COMMENT",
+    target_id: 102,
+    post_id: 1,
+    reason: "Spam or Promotional",
+    details: "Repeated off-topic solicitation in thread replies.",
+    target_title: "HackThapar 2025 — Registration Open 🚀",
+    target_content: "Is overnight hardware hacking allowed in the lab, or is it pure software only this year?",
+    target_author: "Ananya Sharma",
+    reporter_name: "Rohan Verma",
+    reporter_email: "rohan.v@thapar.edu",
+    status: "PENDING",
+    action_taken: null,
+    created_at: new Date(now - 35 * 60 * 1000).toISOString(),
+  },
+]
+
 const DEFAULT_USER = {
   id: 1,
   name: "Student User",
@@ -829,9 +848,10 @@ class MockStore {
         this.applications = parsed.applications || SEED_APPLICATIONS
         this.comments = parsed.comments || SEED_COMMENTS
         this.flairRequests = parsed.flairRequests || SEED_FLAIR_REQUESTS
+        this.reports = parsed.reports || SEED_REPORTS
         this.savedCalendarEvents = parsed.savedCalendarEvents || []
         this.user = parsed.user || DEFAULT_USER
-        if (!hasHostelGroups || updatedEventLinks) this.persist()
+        if (!hasHostelGroups || updatedEventLinks || !parsed.reports) this.persist()
         return
       }
     } catch {
@@ -845,6 +865,7 @@ class MockStore {
     this.applications = [...SEED_APPLICATIONS]
     this.comments = [...SEED_COMMENTS]
     this.flairRequests = [...SEED_FLAIR_REQUESTS]
+    this.reports = [...SEED_REPORTS]
     this.savedCalendarEvents = []
     this.user = { ...DEFAULT_USER }
     this.persist()
@@ -863,6 +884,7 @@ class MockStore {
           applications: this.applications,
           comments: this.comments,
           flairRequests: this.flairRequests,
+          reports: this.reports,
           savedCalendarEvents: this.savedCalendarEvents,
           user: this.user,
         })
@@ -1235,17 +1257,99 @@ class MockStore {
   }
 
   deletePost(postId) {
-    this.posts = this.posts.filter((p) => p.id !== Number(postId))
+    const pid = Number(postId)
+    this.posts = this.posts.filter((p) => p.id !== pid)
+    if (Array.isArray(this.reports)) {
+      this.reports = this.reports.map((r) =>
+        r.target_type === "POST" && Number(r.target_id) === pid && r.status === "PENDING"
+          ? { ...r, status: "RESOLVED", action_taken: "Post Deleted by Admin" }
+          : r
+      )
+    }
     this.persist()
     return { success: true, message: "Post moderated & deleted by System Admin" }
   }
 
+  deleteComment(commentId, postId = null) {
+    const cid = Number(commentId)
+    const targetComment = (this.comments || []).find((c) => Number(c.id) === cid)
+    const resolvedPostId = postId ? Number(postId) : targetComment?.post_id
+    this.comments = (this.comments || []).filter((c) => Number(c.id) !== cid)
+    if (resolvedPostId) {
+      const post = this.posts.find((p) => Number(p.id) === Number(resolvedPostId))
+      if (post) {
+        post.comment_count = Math.max(0, (post.comment_count || 1) - 1)
+      }
+    }
+    if (Array.isArray(this.reports)) {
+      this.reports = this.reports.map((r) =>
+        r.target_type === "COMMENT" && Number(r.target_id) === cid && r.status === "PENDING"
+          ? { ...r, status: "RESOLVED", action_taken: "Comment Deleted by Admin" }
+          : r
+      )
+    }
+    this.persist()
+    return { success: true, message: "Comment deleted by System Admin" }
+  }
+
+  reportContent(data = {}) {
+    if (!this.reports) this.reports = [...SEED_REPORTS]
+    const newReport = {
+      id: Date.now(),
+      target_type: data.target_type === "COMMENT" ? "COMMENT" : "POST",
+      target_id: Number(data.target_id),
+      post_id: data.post_id ? Number(data.post_id) : Number(data.target_id),
+      reason: data.reason || "Inappropriate Content",
+      details: data.details || "",
+      target_title: data.target_title || "",
+      target_content: data.target_content || "",
+      target_author: data.target_author || "Campus User",
+      reporter_name: data.reporter_name || this.user?.name || "Student User",
+      reporter_email: data.reporter_email || this.user?.email || "student@thapar.edu",
+      status: "PENDING",
+      action_taken: null,
+      created_at: new Date().toISOString(),
+    }
+    this.reports.unshift(newReport)
+    this.persist()
+    return { success: true, report: newReport }
+  }
+
+  getReports() {
+    if (!this.reports) this.reports = [...SEED_REPORTS]
+    return [...this.reports].sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
+  }
+
+  resolveReport(reportId, action = "DISMISS") {
+    if (!this.reports) this.reports = [...SEED_REPORTS]
+    const rep = this.reports.find((r) => Number(r.id) === Number(reportId))
+    if (!rep) return { success: false }
+
+    if (action === "DELETE_TARGET") {
+      if (rep.target_type === "COMMENT") {
+        this.deleteComment(rep.target_id, rep.post_id)
+      } else {
+        this.deletePost(rep.target_id)
+      }
+      rep.status = "RESOLVED"
+      rep.action_taken = rep.target_type === "COMMENT" ? "Comment Deleted by Admin" : "Post Deleted by Admin"
+    } else {
+      rep.status = "DISMISSED"
+      rep.action_taken = "Dismissed by Admin"
+    }
+
+    this.persist()
+    return { success: true, report: rep }
+  }
+
   getAdminStats() {
+    const reportsList = this.reports || SEED_REPORTS
     return {
       total_posts: this.posts.length,
       total_events: this.events.length,
       total_societies: this.societies.length,
       pending_approvals: this.applications.filter((a) => a.status === "PENDING").length,
+      pending_reports: reportsList.filter((r) => r.status === "PENDING").length,
       approved_societies: this.applications.filter((a) => a.status === "APPROVED").length + this.societies.length,
     }
   }

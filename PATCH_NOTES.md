@@ -4,9 +4,15 @@ This document summarizes the recent commits and updates on `main` for **CampusPu
 
 ---
 
-## Dec 04, 2026 — Account View Switcher & Event-to-Place Map Linking
+## Dec 04, 2026 — Filters Dropdown, Content Reporting, Account Switcher & Event Linking
 
-### View Website From All 3 Account Types & Link Events to Campus Places
+### Filters Dropdown & Post/Comment Reporting Queue
+**Scope:** `code/src/components/FilterPills.jsx`, `code/src/components/ReportModal.jsx`, `code/src/components/PostCard.jsx`, `code/src/components/PostDiscussionModal.jsx`, `code/src/views/AdminView.jsx`, `code/src/api.js`, `code/src/mockData.js` (and `code/client/src/*` mirror)
+- **Compact Filters Dropdown (`FilterPills.jsx`):** Replaced the horizontal tag strip in Feed with a single **Filters** dropdown menu (`Filters: All ▾`) featuring a two-column category grid, active selection badge, and one-click `Clear` reset.
+- **Report Posts & Comments (`ReportModal.jsx`, `PostCard.jsx`, `PostDiscussionModal.jsx`):** Added **Report** flag buttons on feed post cards, inside the Campus Discussion post summary, and on every individual comment thread reply, with reason selection and optional notes.
+- **Admin Reported Content Queue (`AdminView.jsx`):** Added a dedicated **Reported Content** tab and `Reported Items` metric on the Admin Dashboard where System Admins can review flagged posts/comments (`Pending` / `All`) and either **Dismiss** the report or **Delete Post / Delete Comment**.
+
+### View Website From All 3 Account Types & Link Events to Campus Places (`dd0632f`)
 **Scope:** `code/src/views/ProfileView.jsx`, `code/src/views/MapView.jsx`, `code/src/components/BottomSheet.jsx`, `code/src/components/Navbar.jsx`, `code/src/views/FeedView.jsx`, `code/src/App.jsx`, `code/src/api.js`, `code/src/mockData.js` (and `code/client/src/*` mirror)
 - **3-Account-Type View Switcher on Profile (`ProfileView.jsx`):** Added a **View Website As** switcher (`Student`, `Society`, `Admin`) at the top of the Profile page—plus an active society selector when viewing in Society mode—updating navigation tabs (`Admin` tab), Feed posting permissions, and Profile modules instantaneously across the entire app.
 - **Link Events to Campus Places (`MapView.jsx` & `BottomSheet.jsx`):**

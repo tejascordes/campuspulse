@@ -10,10 +10,12 @@ import {
   ShieldCheck,
   Building2,
   User,
+  Flag,
 } from 'lucide-react'
 import { postsApi } from '../api.js'
 import SocietyFlairBadge from './SocietyFlairBadge.jsx'
 import { getBadgeClass } from './PostCard.jsx'
+import ReportModal from './ReportModal.jsx'
 
 function timeAgo(dateStr) {
   if (!dateStr) return ''
@@ -31,6 +33,8 @@ export default function PostDiscussionModal({ post, user, isOpen, onClose, onCom
   const [newComment, setNewComment] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [upvotedComments, setUpvotedComments] = useState({})
+  const [reportTarget, setReportTarget] = useState(null)
+  const [reportedMap, setReportedMap] = useState({})
 
   const loadComments = useCallback(async () => {
     if (!post?.id) return
@@ -219,12 +223,42 @@ export default function PostDiscussionModal({ post, user, isOpen, onClose, onCom
                   <span style={{ fontSize: 11, color: '#717171' }}>{timeAgo(post.created_at)}</span>
                 </div>
 
-                <div style={{ display: 'flex', gap: 4 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                   {tags.map((t) => (
                     <span key={t} className={getBadgeClass(t)}>
                       {t}
                     </span>
                   ))}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setReportTarget({
+                        targetType: 'POST',
+                        targetId: post.id,
+                        postId: post.id,
+                        targetTitle: post.title,
+                        targetContent: post.description,
+                        targetAuthor: post.society_name,
+                      })
+                    }
+                    title="Report post"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 4,
+                      padding: '3px 8px',
+                      borderRadius: '9999px',
+                      border: reportedMap[`POST_${post.id}`] ? '1px solid #FECDD3' : '1px solid #DDDDDD',
+                      backgroundColor: reportedMap[`POST_${post.id}`] ? '#FFF5F5' : '#FFFFFF',
+                      color: reportedMap[`POST_${post.id}`] ? '#FF385C' : '#6B7280',
+                      fontSize: 10.5,
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <Flag size={10} />
+                    <span>{reportedMap[`POST_${post.id}`] ? 'Reported' : 'Report'}</span>
+                  </button>
                 </div>
               </div>
 
@@ -331,7 +365,7 @@ export default function PostDiscussionModal({ post, user, isOpen, onClose, onCom
                         </p>
 
                         {/* Comment Actions */}
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
                           <button
                             onClick={() => handleUpvoteComment(c.id)}
                             style={{
@@ -349,6 +383,35 @@ export default function PostDiscussionModal({ post, user, isOpen, onClose, onCom
                           >
                             <ChevronUp size={13} strokeWidth={isUpvoted ? 2.5 : 2} />
                             <span>{c.upvotes || 1}</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setReportTarget({
+                                targetType: 'COMMENT',
+                                targetId: c.id,
+                                postId: post.id,
+                                targetTitle: post.title,
+                                targetContent: c.content,
+                                targetAuthor: c.author_name,
+                              })
+                            }
+                            style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: 4,
+                              background: 'none',
+                              border: 'none',
+                              cursor: 'pointer',
+                              padding: 0,
+                              fontSize: 11,
+                              fontWeight: 600,
+                              color: reportedMap[`COMMENT_${c.id}`] ? '#FF385C' : '#9CA3AF',
+                            }}
+                          >
+                            <Flag size={11} />
+                            <span>{reportedMap[`COMMENT_${c.id}`] ? 'Reported' : 'Report'}</span>
                           </button>
                         </div>
                       </div>
@@ -409,6 +472,21 @@ export default function PostDiscussionModal({ post, user, isOpen, onClose, onCom
             </form>
           </div>
         </motion.div>
+
+        <ReportModal
+          isOpen={Boolean(reportTarget)}
+          onClose={() => setReportTarget(null)}
+          targetType={reportTarget?.targetType || 'COMMENT'}
+          targetId={reportTarget?.targetId}
+          postId={reportTarget?.postId}
+          targetTitle={reportTarget?.targetTitle}
+          targetContent={reportTarget?.targetContent}
+          targetAuthor={reportTarget?.targetAuthor}
+          user={user}
+          onSubmitted={(tType, tId) =>
+            setReportedMap((prev) => ({ ...prev, [`${tType}_${tId}`]: true }))
+          }
+        />
       </div>
     </AnimatePresence>
   )
