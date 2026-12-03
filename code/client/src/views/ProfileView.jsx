@@ -83,10 +83,11 @@ const HIERARCHY_TIERS = [
 ]
 
 export default function ProfileView({ user, token, onLogout, onUpdateUser, onNavigate }) {
-  const isAdmin = user?.email?.toLowerCase() === 'tkorde_be@thapar.edu' || user?.account_type === 'admin'
-  const isApprovedSociety = user?.account_type === 'society' || user?.society_status === 'APPROVED'
+  const isAdmin = user?.account_type === 'admin' || (!user?.is_role_preview && user?.email?.toLowerCase() === 'tkorde_be@thapar.edu')
+  const isApprovedSociety = !isAdmin && (user?.account_type === 'society' || user?.society_status === 'APPROVED')
   const isPendingSociety = user?.society_status === 'PENDING'
   const isStudent = !isAdmin && !isApprovedSociety
+  const currentViewType = isAdmin ? 'admin' : isApprovedSociety ? 'society' : 'student'
 
   const [privacy, setPrivacy] = useState(user?.default_calendar_privacy || 'NO_ONE')
   const [saving, setSaving] = useState(false)
@@ -145,6 +146,27 @@ export default function ProfileView({ user, token, onLogout, onUpdateUser, onNav
       if (Array.isArray(evList)) setCalendarEvents(evList)
     })
   }, [])
+
+  useEffect(() => {
+    setPrivacy(user?.default_calendar_privacy || 'NO_ONE')
+    setSocietyName(user?.society_name || user?.name || 'CCS')
+    setBio(user?.bio || 'Official Student Society at Thapar')
+    setLogoUrl(user?.logo_url || '')
+    setStudentBio(user?.bio || 'TIET Student · Campus Explorer')
+    const nextApprover =
+      isApprovedSociety || isAdmin
+        ? 'SOCIETY_ACCOUNT'
+        : user?.flair?.status === 'APPROVED' && (user?.flair?.tier === 'EB' || user?.flair?.tier === 'CORE')
+        ? user.flair.tier
+        : 'EB'
+    setActiveApproverLevel(nextApprover)
+    setActiveApproverSociety(isApprovedSociety ? user?.society_name || 'CCS' : user?.flair?.society_name || 'CCS')
+  }, [user, isApprovedSociety, isAdmin])
+
+  const handleSwitchAccountView = async (targetType, targetSociety = null) => {
+    const updatedUser = await authApi.switchAccountView(targetType, targetSociety)
+    onUpdateUser({ ...updatedUser })
+  }
 
   const handleRemoveCalendarEvent = async (evId) => {
     try {
@@ -402,6 +424,104 @@ export default function ProfileView({ user, token, onLogout, onUpdateUser, onNav
               <LogOut size={14} />
               <span>Sign Out</span>
             </button>
+          </div>
+
+          {/* Account View Switcher (View Website From All 3 Account Types) */}
+          <div
+            className="surface-card"
+            style={{
+              padding: '14px 16px',
+              borderRadius: 16,
+              border: '1px solid #DDDDDD',
+              backgroundColor: '#FAFAFA',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <Eye size={14} style={{ color: '#FF385C' }} />
+                <span style={{ fontSize: 11, fontWeight: 800, color: '#222222', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                  View Website As
+                </span>
+              </div>
+              <span
+                style={{
+                  fontSize: 10,
+                  fontWeight: 700,
+                  padding: '2px 8px',
+                  borderRadius: '9999px',
+                  backgroundColor: '#FFF5F5',
+                  color: '#FF385C',
+                  border: '1px solid #FECDD3',
+                }}
+              >
+                {currentViewType === 'admin' ? 'Admin Mode' : currentViewType === 'society' ? `${user?.society_name || 'CCS'} Society` : 'Student Mode'}
+              </span>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 }}>
+              {[
+                { id: 'student', label: 'Student', sub: 'Personal', icon: User },
+                { id: 'society', label: 'Society', sub: 'Official Club', icon: Building2 },
+                { id: 'admin', label: 'Admin', sub: 'Superuser', icon: Crown },
+              ].map((acct) => {
+                const isActive = currentViewType === acct.id
+                const AcctIcon = acct.icon
+                return (
+                  <button
+                    key={acct.id}
+                    type="button"
+                    onClick={() => handleSwitchAccountView(acct.id)}
+                    style={{
+                      padding: '9px 6px',
+                      borderRadius: 12,
+                      border: isActive ? '1.5px solid #222222' : '1px solid #DDDDDD',
+                      backgroundColor: isActive ? '#222222' : '#FFFFFF',
+                      color: isActive ? '#FFFFFF' : '#222222',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      gap: 3,
+                      transition: 'all 0.15s ease',
+                      boxShadow: isActive ? '0 2px 8px rgba(0,0,0,0.12)' : 'none',
+                    }}
+                  >
+                    <AcctIcon size={15} style={{ color: isActive ? '#FF385C' : '#717171' }} />
+                    <span style={{ fontSize: 12, fontWeight: 800 }}>{acct.label}</span>
+                    <span style={{ fontSize: 9.5, opacity: isActive ? 0.8 : 0.65 }}>{acct.sub}</span>
+                  </button>
+                )
+              })}
+            </div>
+
+            {currentViewType === 'society' && (
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginTop: 10, paddingTop: 10, borderTop: '1px solid #E5E7EB' }}>
+                <span style={{ fontSize: 11, fontWeight: 700, color: '#4B5563' }}>
+                  Active Society:
+                </span>
+                <select
+                  value={user?.society_name || 'CCS'}
+                  onChange={(e) => handleSwitchAccountView('society', e.target.value)}
+                  style={{
+                    flex: 1,
+                    fontSize: 12,
+                    fontWeight: 700,
+                    padding: '5px 10px',
+                    borderRadius: 8,
+                    border: '1px solid #DDDDDD',
+                    backgroundColor: '#FFFFFF',
+                    color: '#222222',
+                    cursor: 'pointer',
+                  }}
+                >
+                  {POPULAR_SOCIETIES.map((soc) => (
+                    <option key={soc} value={soc}>
+                      {soc} Official Account
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
           </div>
 
           {/* Admin Banner (if tkorde_be@thapar.edu or admin) */}

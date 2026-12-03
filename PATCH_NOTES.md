@@ -4,9 +4,17 @@ This document summarizes the recent commits and updates on `main` for **CampusPu
 
 ---
 
-## Dec 04, 2026 — CI Dependency Fix
+## Dec 04, 2026 — Account View Switcher & Event-to-Place Map Linking
 
-### Fix `Verify Backend Modules` GitHub Actions Failure
+### View Website From All 3 Account Types & Link Events to Campus Places
+**Scope:** `code/src/views/ProfileView.jsx`, `code/src/views/MapView.jsx`, `code/src/components/BottomSheet.jsx`, `code/src/components/Navbar.jsx`, `code/src/views/FeedView.jsx`, `code/src/App.jsx`, `code/src/api.js`, `code/src/mockData.js` (and `code/client/src/*` mirror)
+- **3-Account-Type View Switcher on Profile (`ProfileView.jsx`):** Added a **View Website As** switcher (`Student`, `Society`, `Admin`) at the top of the Profile page—plus an active society selector when viewing in Society mode—updating navigation tabs (`Admin` tab), Feed posting permissions, and Profile modules instantaneously across the entire app.
+- **Link Events to Campus Places (`MapView.jsx` & `BottomSheet.jsx`):**
+  - Added **Link Event** buttons on the map overlay bar, selected place card, location list cards, and mobile `BottomSheet`.
+  - Added a **Link Event to Campus Place** modal supporting both linking an existing event and creating + linking a new event directly to any campus cluster pin.
+  - Added event count badges on place cards, green-ringed pin indicators for places hosting events, and **Events at this Place** with `Unlink` controls.
+
+### Fix `Verify Backend Modules` GitHub Actions Failure (`270fcab`)
 **Scope:** `code/server/requirements.txt`, `pyproject.toml`
 - Updated `sqlalchemy` to `sqlalchemy[asyncio]` and explicitly added `greenlet` and `bcrypt` dependencies so SQLAlchemy async engines initialize cleanly in CI (`ModuleNotFoundError: No module named 'greenlet'`).
 

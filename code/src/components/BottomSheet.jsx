@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion'
-import { Star, Navigation, X, MapPin, Share2 } from 'lucide-react'
+import { Star, Navigation, X, MapPin, Share2, Calendar, Link2, Unlink } from 'lucide-react'
 
-export default function BottomSheet({ pin, onClose }) {
+export default function BottomSheet({ pin, linkedEvents = [], onOpenLinkModal, onUnlinkEvent, onClose }) {
   if (!pin) return null
 
   const handleDirections = () => {
@@ -137,10 +137,101 @@ export default function BottomSheet({ pin, onClose }) {
 
           {/* Description */}
           {pin.description && (
-            <p style={{ fontSize: 14, color: '#222222', lineHeight: 1.6, marginBottom: 20 }}>
+            <p style={{ fontSize: 14, color: '#222222', lineHeight: 1.6, marginBottom: 16 }}>
               {pin.description}
             </p>
           )}
+
+          {/* Linked Events Section */}
+          <div
+            style={{
+              marginBottom: 18,
+              padding: '12px 14px',
+              borderRadius: 12,
+              backgroundColor: '#F9FAFB',
+              border: '1px solid #E5E7EB',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
+              <span style={{ fontSize: 11, fontWeight: 800, color: '#374151', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'flex', alignItems: 'center', gap: 5 }}>
+                <Calendar size={12} style={{ color: '#FF385C' }} />
+                Events at this Place ({linkedEvents.length})
+              </span>
+              {onOpenLinkModal && (
+                <button
+                  type="button"
+                  onClick={() => onOpenLinkModal(pin)}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 4,
+                    padding: '4px 10px',
+                    borderRadius: '9999px',
+                    fontSize: 11,
+                    fontWeight: 700,
+                    backgroundColor: '#FFF5F5',
+                    color: '#FF385C',
+                    border: '1px solid #FECDD3',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <Link2 size={11} />
+                  <span>Link Event</span>
+                </button>
+              )}
+            </div>
+
+            {linkedEvents.length === 0 ? (
+              <p style={{ fontSize: 12, color: '#717171', margin: 0 }}>
+                No events linked to this location yet.
+              </p>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {linkedEvents.map((ev) => (
+                  <div
+                    key={ev.id}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: 8,
+                      padding: '8px 10px',
+                      borderRadius: 10,
+                      backgroundColor: '#FFFFFF',
+                      border: '1px solid #E5E7EB',
+                    }}
+                  >
+                    <div style={{ minWidth: 0 }}>
+                      <p style={{ fontSize: 12, fontWeight: 700, color: '#222222', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        {ev.title}
+                      </p>
+                      <p style={{ fontSize: 10.5, color: '#717171', margin: '2px 0 0' }}>
+                        {ev.society_name} · {new Date(ev.event_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                      </p>
+                    </div>
+                    {onUnlinkEvent && (
+                      <button
+                        type="button"
+                        onClick={() => onUnlinkEvent(ev.id)}
+                        title="Unlink event"
+                        style={{
+                          padding: '4px 7px',
+                          borderRadius: 8,
+                          border: '1px solid #E5E7EB',
+                          backgroundColor: '#FFFFFF',
+                          color: '#6B7280',
+                          cursor: 'pointer',
+                          flexShrink: 0,
+                        }}
+                      >
+                        <Unlink size={12} />
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
 
           {/* Actions */}
           <div style={{ display: 'flex', gap: 10 }}>

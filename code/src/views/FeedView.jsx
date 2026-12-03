@@ -38,7 +38,7 @@ const AVAILABLE_TAGS = [
 ]
 
 export default function FeedView({ token: _token, user, onNavigate }) {
-  const isAdmin = user?.email?.toLowerCase() === 'tkorde_be@thapar.edu' || user?.account_type === 'admin'
+  const isAdmin = user?.account_type === 'admin' || (!user?.is_role_preview && user?.email?.toLowerCase() === 'tkorde_be@thapar.edu')
   const isApprovedSociety = user?.account_type === 'society' || user?.society_status === 'APPROVED'
   const canPost = isAdmin || isApprovedSociety
   const isPendingSociety = user?.society_status === 'PENDING'

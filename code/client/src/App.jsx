@@ -103,7 +103,7 @@ export default function App() {
       <div className="flex-1 overflow-hidden relative w-full bg-white">
         <ErrorBoundary onReset={() => setTab('feed')}>
           {tab === 'feed' && <FeedView token={token} user={user} onNavigate={setTab} />}
-          {tab === 'map' && <MapView token={token} />}
+          {tab === 'map' && <MapView token={token} user={user} onNavigate={setTab} />}
           {tab === 'profile' && <ProfileView user={user} token={token} onLogout={handleLogout} onUpdateUser={updateUser} onNavigate={setTab} />}
           {tab === 'admin' && <AdminView user={user} />}
         </ErrorBoundary>

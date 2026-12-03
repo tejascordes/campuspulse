@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { Rss, MapPin, User, ShieldCheck } from 'lucide-react'
 
 export default function Navbar({ activeTab, onTabChange, user }) {
-  const isAdmin = user?.email?.toLowerCase() === 'tkorde_be@thapar.edu' || user?.account_type === 'admin'
+  const isAdmin = user?.account_type === 'admin' || (!user?.is_role_preview && user?.email?.toLowerCase() === 'tkorde_be@thapar.edu')
 
   const tabs = [
     { id: 'feed', label: 'Feed', icon: Rss },

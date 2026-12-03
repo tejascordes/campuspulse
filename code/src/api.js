@@ -347,6 +347,9 @@ export const authApi = {
       return mockStore.rejectFlairRequest(requestId)
     }
   },
+  switchAccountView: async (targetType, societyName = null) => {
+    return mockStore.switchAccountView(targetType, societyName)
+  },
 }
 
 export const postsApi = {
@@ -378,12 +381,48 @@ export const postsApi = {
 
 export const eventsApi = {
   getEvents: async (params = {}) => {
-    const res = await apiClient.get('/api/events', { params })
-    return res.data
+    const localEvents = mockStore.getEvents(params)
+    try {
+      const res = await apiClient.get('/api/events', { params })
+      const apiEvents = Array.isArray(res.data) ? res.data : []
+      if (apiEvents.length === 0) return localEvents
+      // Overlay local linked_pin_id & venue updates and include locally created events
+      const merged = apiEvents.map((ae) => {
+        const localMatch = localEvents.find(
+          (le) => le.id === ae.id || le.title?.toLowerCase() === ae.title?.toLowerCase()
+        )
+        return localMatch
+          ? {
+              ...ae,
+              linked_pin_id: localMatch.linked_pin_id ?? ae.linked_pin_id ?? null,
+              venue: localMatch.linked_pin_id ? localMatch.venue : ae.venue,
+            }
+          : ae
+      })
+      for (const le of localEvents) {
+        if (!merged.some((m) => m.id === le.id || m.title?.toLowerCase() === le.title?.toLowerCase())) {
+          merged.push(le)
+        }
+      }
+      return merged.sort((a, b) => new Date(a.event_date) - new Date(b.event_date))
+    } catch {
+      return localEvents
+    }
   },
   createEvent: async (eventData) => {
-    const res = await apiClient.post('/api/events/create', eventData)
-    return res.data
+    const localEv = mockStore.createEvent(eventData || {})
+    try {
+      const res = await apiClient.post('/api/events/create', eventData)
+      return { ...localEv, ...res.data, linked_pin_id: localEv.linked_pin_id }
+    } catch {
+      return localEv
+    }
+  },
+  linkToPin: async (eventId, pinId) => {
+    return mockStore.linkEventToPin(eventId, pinId)
+  },
+  unlinkFromPin: async (eventId) => {
+    return mockStore.unlinkEventFromPin(eventId)
   },
   register: async (id) => {
     const res = await apiClient.post(`/api/events/${id}/register`)

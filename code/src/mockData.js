@@ -189,6 +189,7 @@ const SEED_EVENTS = [
       "The flagship hackathon of Thapar Institute. Build groundbreaking software, AI systems, or hardware prototypes over 36 hours. Mentors from top tech giants, delicious catering, and massive swag packs!",
     tagline: "Innovate. Build. Deploy.",
     venue: "LHC Auditorium & CS Labs",
+    linked_pin_id: 6,
     event_date: new Date(now + 2 * dayMs + 9 * 3600000).toISOString(),
     event_end_date: new Date(now + 3 * dayMs + 21 * 3600000).toISOString(),
     max_capacity: 250,
@@ -214,6 +215,7 @@ const SEED_EVENTS = [
       "8 high-octane college bands clash live at the Open Air Theatre. Live rock, fusion, metal, and indie beats under the starry Patiala sky.",
     tagline: "Feel the sonic rhythm.",
     venue: "Open Air Theatre (OAT)",
+    linked_pin_id: 10,
     event_date: new Date(now + 3 * dayMs + 18 * 3600000).toISOString(),
     event_end_date: new Date(now + 3 * dayMs + 22 * 3600000).toISOString(),
     max_capacity: 500,
@@ -238,6 +240,7 @@ const SEED_EVENTS = [
       "Master the art of visual storytelling. Learn light manipulation, portrait aesthetics, and street photography from award-winning national photographers.",
     tagline: "Through the Lens of Creativity.",
     venue: "Nirvana Park Exhibition Tent",
+    linked_pin_id: 14,
     event_date: new Date(now + 4 * dayMs + 14 * 3600000).toISOString(),
     event_end_date: new Date(now + 4 * dayMs + 19 * 3600000).toISOString(),
     max_capacity: 80,
@@ -261,6 +264,7 @@ const SEED_EVENTS = [
       "High-voltage combat robotics in a bulletproof arena alongside high-speed FPV drone obstacle courses. Watch 15kg spinners destroy opponents!",
     tagline: "Metal Meets Mayhem.",
     venue: "Sports Ground Complex",
+    linked_pin_id: 12,
     event_date: new Date(now + 6 * dayMs + 11 * 3600000).toISOString(),
     event_end_date: new Date(now + 6 * dayMs + 17 * 3600000).toISOString(),
     max_capacity: 300,
@@ -285,6 +289,7 @@ const SEED_EVENTS = [
       "Pitch your early-stage startup or tech idea to prominent angel investors and TU alumni founders. ₹1,00,000 direct equity-free grant pool!",
     tagline: "Turn your vision into a venture.",
     venue: "EDC Step Building Auditorium",
+    linked_pin_id: 9,
     event_date: new Date(now + 8 * dayMs + 10 * 3600000).toISOString(),
     event_end_date: new Date(now + 8 * dayMs + 16 * 3600000).toISOString(),
     max_capacity: 120,
@@ -309,6 +314,7 @@ const SEED_EVENTS = [
       "Experience the raw energy of street theater addressing burning social issues, digital culture, and university life with live percussion beats.",
     tagline: "Voice of the Unheard.",
     venue: "Cafeteria Central Circle",
+    linked_pin_id: 11,
     event_date: new Date(now + 1 * dayMs + 17 * 3600000).toISOString(),
     event_end_date: new Date(now + 1 * dayMs + 19 * 3600000).toISOString(),
     max_capacity: 350,
@@ -805,7 +811,18 @@ class MockStore {
           parsed.pins.some((p) => p.category === "Hostels") &&
           parsed.pins.length >= 15
         this.pins = hasHostelGroups ? parsed.pins : [...SEED_PINS]
-        this.events = parsed.events || SEED_EVENTS
+        const rawEvents = parsed.events || SEED_EVENTS
+        let updatedEventLinks = false
+        this.events = rawEvents.map((ev) => {
+          if (ev.linked_pin_id === undefined) {
+            const seedMatch = SEED_EVENTS.find((se) => se.id === ev.id)
+            if (seedMatch?.linked_pin_id) {
+              updatedEventLinks = true
+              return { ...ev, linked_pin_id: seedMatch.linked_pin_id }
+            }
+          }
+          return ev
+        })
         this.posts = parsed.posts || SEED_POSTS
         this.societies = parsed.societies || SEED_SOCIETIES
         this.friends = parsed.friends || SEED_FRIENDS
@@ -814,7 +831,7 @@ class MockStore {
         this.flairRequests = parsed.flairRequests || SEED_FLAIR_REQUESTS
         this.savedCalendarEvents = parsed.savedCalendarEvents || []
         this.user = parsed.user || DEFAULT_USER
-        if (!hasHostelGroups) this.persist()
+        if (!hasHostelGroups || updatedEventLinks) this.persist()
         return
       }
     } catch {
@@ -1241,6 +1258,7 @@ class MockStore {
       description: data.description,
       tagline: data.tagline || `${data.society_name || "Campus"} Event`,
       venue: data.venue || "Campus Grounds",
+      linked_pin_id: data.linked_pin_id ? Number(data.linked_pin_id) : null,
       event_date: data.event_date || new Date(Date.now() + 2 * 24 * 3600000).toISOString(),
       event_end_date: data.event_end_date || null,
       max_capacity: Number(data.max_capacity) || 150,
@@ -1578,6 +1596,96 @@ class MockStore {
       ...this.user,
       ...data,
     }
+    this.persist()
+    return this.user
+  }
+
+  linkEventToPin(eventId, pinId) {
+    const pin = this.pins.find((p) => p.id === Number(pinId))
+    const ev = this.events.find((e) => e.id === Number(eventId))
+    if (!pin || !ev) return { success: false, message: "Event or campus place not found" }
+
+    ev.linked_pin_id = pin.id
+    ev.venue = pin.name
+    this.persist()
+    return { success: true, event: { ...ev }, pin: { ...pin } }
+  }
+
+  unlinkEventFromPin(eventId) {
+    const ev = this.events.find((e) => e.id === Number(eventId))
+    if (!ev) return { success: false }
+    ev.linked_pin_id = null
+    this.persist()
+    return { success: true, event: { ...ev } }
+  }
+
+  switchAccountView(targetType, societyName = null) {
+    const current = this.user || { ...DEFAULT_USER }
+    const baseUser = current._base_user || {
+      name: current.name,
+      email: current.email,
+      bio: current.bio,
+      logo_url: current.logo_url,
+      avatar_url: current.avatar_url,
+      flair: current.flair,
+      society_memberships: current.society_memberships,
+    }
+
+    if (targetType === "admin") {
+      this.user = {
+        ...current,
+        name: "Tejas Korde (System Admin)",
+        email: "tkorde_be@thapar.edu",
+        account_type: "admin",
+        role: "admin",
+        society_name: "System Administration",
+        society_status: "APPROVED",
+        bio: "System Administrator · tkorde_be@thapar.edu",
+        is_role_preview: true,
+        _base_user: baseUser,
+      }
+    } else if (targetType === "society") {
+      const soc = societyName || current.society_name || current.flair?.society_name || "CCS"
+      const socHandle = soc.toLowerCase().replace(/[^a-z0-9]/g, "") || "ccs"
+      this.user = {
+        ...current,
+        name: `${soc} Official`,
+        email: `${socHandle}@thapar.edu`,
+        account_type: "society",
+        role: "society_admin",
+        society_name: soc,
+        society_status: "APPROVED",
+        bio: `Official ${soc} Student Society at Thapar`,
+        is_role_preview: true,
+        _base_user: baseUser,
+      }
+    } else {
+      const safeStudentEmail =
+        baseUser.email && baseUser.email.toLowerCase() !== "tkorde_be@thapar.edu"
+          ? baseUser.email
+          : "ksingh_be22@thapar.edu"
+      const safeStudentName =
+        baseUser.name && !baseUser.name.toLowerCase().includes("system admin") && !baseUser.name.endsWith("Official")
+          ? baseUser.name
+          : "Kabir Singh"
+      this.user = {
+        ...current,
+        name: safeStudentName,
+        email: safeStudentEmail,
+        account_type: "student",
+        role: "student",
+        society_name: null,
+        society_status: null,
+        bio: baseUser.bio && !baseUser.bio.includes("Administrator") && !baseUser.bio.includes("Official")
+          ? baseUser.bio
+          : "TIET Student · Campus Explorer",
+        flair: baseUser.flair || DEFAULT_USER.flair,
+        society_memberships: baseUser.society_memberships || DEFAULT_USER.society_memberships,
+        is_role_preview: true,
+        _base_user: baseUser,
+      }
+    }
+
     this.persist()
     return this.user
   }
