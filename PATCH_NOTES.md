@@ -4,6 +4,14 @@ This document summarizes the recent commits and updates on `main` for **CampusPu
 
 ---
 
+## Dec 04, 2026 — CI Dependency Fix
+
+### Fix `Verify Backend Modules` GitHub Actions Failure
+**Scope:** `code/server/requirements.txt`, `pyproject.toml`
+- Updated `sqlalchemy` to `sqlalchemy[asyncio]` and explicitly added `greenlet` and `bcrypt` dependencies so SQLAlchemy async engines initialize cleanly in CI (`ModuleNotFoundError: No module named 'greenlet'`).
+
+---
+
 ## Oct 29, 2026 — Profile Stability & Compact Accordion UI
 
 ### `da0be6f` — Collapsible Society Application Card

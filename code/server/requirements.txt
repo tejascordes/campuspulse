@@ -1,8 +1,10 @@
 fastapi
 uvicorn[standard]
-sqlalchemy
+sqlalchemy[asyncio]
+greenlet
 aiosqlite
 pydantic[email]
 python-jose[cryptography]
 passlib[bcrypt]
+bcrypt
 python-multipart
