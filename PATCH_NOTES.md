@@ -4,9 +4,14 @@ This document summarizes the recent commits and updates on `main` for **CampusPu
 
 ---
 
-## Dec 04, 2026 — Filters Dropdown, Content Reporting, Account Switcher & Event Linking
+## Dec 04, 2026 — SRS v2.0 Update, Filters Dropdown, Content Reporting, Account Switcher & Event Linking
 
-### Filters Dropdown & Post/Comment Reporting Queue
+### Comprehensive SRS v2.0 Update (Markdown, MkDocs & PDF)
+**Scope:** `project-report-prototype-stage/srs.md`, `docs/project-report-prototype-stage/srs.md`, `generate_srs_pdf.py`, `CampusPulse_SRS_Document.pdf`, `assets/srs_diagrams/*.png`
+- Updated SRS to **Version 2.0** aligned with the **TIET UCS503P** project template (`tiet-ucs503/ucs503p-202627odd-template`).
+- Documented **Project Scope** (in-scope / out-of-scope), **Project Objectives & Measurable Evaluation Criteria**, **Stakeholders & User Classes**, **Key Features (`SF-01`–`SF-09`)**, **Functional (`FR-01`–`FR-12`) & Non-Functional (`NFR-01`–`NFR-08`) Requirements**, **Constraints, Assumptions & Business Rules**, and updated **Mermaid + Matplotlib diagrams** (Architecture, Role/Flair Hierarchy, ERD, Use-Case, Activity & Reporting Sequence).
+
+### Filters Dropdown & Post/Comment Reporting Queue (`d7deeb8`)
 **Scope:** `code/src/components/FilterPills.jsx`, `code/src/components/ReportModal.jsx`, `code/src/components/PostCard.jsx`, `code/src/components/PostDiscussionModal.jsx`, `code/src/views/AdminView.jsx`, `code/src/api.js`, `code/src/mockData.js` (and `code/client/src/*` mirror)
 - **Compact Filters Dropdown (`FilterPills.jsx`):** Replaced the horizontal tag strip in Feed with a single **Filters** dropdown menu (`Filters: All ▾`) featuring a two-column category grid, active selection badge, and one-click `Clear` reset.
 - **Report Posts & Comments (`ReportModal.jsx`, `PostCard.jsx`, `PostDiscussionModal.jsx`):** Added **Report** flag buttons on feed post cards, inside the Campus Discussion post summary, and on every individual comment thread reply, with reason selection and optional notes.
