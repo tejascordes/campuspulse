@@ -689,7 +689,7 @@ export default function FeedView({ token: _token, user, onNavigate }) {
         {showCreateModal && (
           <>
             <motion.div
-              style={{ position: 'fixed', inset: 0, zIndex: 40, backgroundColor: 'rgba(0,0,0,0.5)' }}
+              style={{ position: 'fixed', inset: 0, zIndex: 100, backgroundColor: 'rgba(0,0,0,0.5)' }}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -699,7 +699,7 @@ export default function FeedView({ token: _token, user, onNavigate }) {
               style={{
                 position: 'fixed',
                 inset: 0,
-                zIndex: 50,
+                zIndex: 110,
                 display: 'flex',
                 alignItems: 'flex-end',
                 justifyContent: 'center',
@@ -712,12 +712,15 @@ export default function FeedView({ token: _token, user, onNavigate }) {
                 style={{
                   width: '100%',
                   maxWidth: 500,
-                  padding: '24px',
+                  padding: '24px 24px max(28px, env(safe-area-inset-bottom))',
                   borderRadius: '20px 20px 0 0',
                   pointerEvents: 'auto',
                   backgroundColor: '#FFFFFF',
-                  maxHeight: '90vh',
+                  maxHeight: '88dvh',
                   overflowY: 'auto',
+                  WebkitOverflowScrolling: 'touch',
+                  touchAction: 'pan-y',
+                  overscrollBehavior: 'contain',
                   boxShadow: '0 -4px 40px rgba(0,0,0,0.14)',
                   border: '1px solid #DDDDDD',
                 }}
