@@ -32,6 +32,7 @@ export default function EventCard({ event, onUpdate }) {
   const [registeredCount, setRegisteredCount] = useState(event.registered_count || 0)
   const [isRegistering, setIsRegistering] = useState(false)
   const [showCalendarModal, setShowCalendarModal] = useState(false)
+  const [savedToCalendar, setSavedToCalendar] = useState(false)
   const [showInviteModal, setShowInviteModal] = useState(false)
 
   const dateObj = new Date(event.event_date)
@@ -332,20 +333,25 @@ export default function EventCard({ event, onUpdate }) {
               onClick={() => setShowCalendarModal(true)}
               title="Save to Campus Calendar"
               style={{
-                width: 40,
                 height: 40,
+                padding: '0 14px',
                 borderRadius: '9999px',
-                display: 'flex',
+                display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
+                gap: 6,
                 cursor: 'pointer',
-                backgroundColor: '#FFFFFF',
-                border: '1px solid #DDDDDD',
-                color: '#222222',
+                backgroundColor: savedToCalendar ? '#EDFAF4' : '#FFF5F5',
+                border: savedToCalendar ? '1px solid #A7F3D0' : '1px solid #FECDD3',
+                color: savedToCalendar ? '#059669' : '#EB1C24',
+                fontSize: 12,
+                fontWeight: 700,
+                whiteSpace: 'nowrap',
                 transition: 'all 0.15s ease',
               }}
             >
-              <CalendarIcon size={15} />
+              <CalendarIcon size={14} />
+              <span>{savedToCalendar ? 'Saved' : 'Save to Calendar'}</span>
             </button>
 
             {/* Friend Invite */}
@@ -378,6 +384,7 @@ export default function EventCard({ event, onUpdate }) {
         <CalendarSaveModal
           event={event}
           onClose={() => setShowCalendarModal(false)}
+          onSaved={() => setSavedToCalendar(true)}
         />
       )}
 

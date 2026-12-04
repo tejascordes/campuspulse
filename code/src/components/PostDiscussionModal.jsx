@@ -11,11 +11,14 @@ import {
   Building2,
   User,
   Flag,
+  CalendarPlus,
+  Check,
 } from 'lucide-react'
 import { postsApi } from '../api.js'
 import SocietyFlairBadge from './SocietyFlairBadge.jsx'
 import { getBadgeClass } from './PostCard.jsx'
 import ReportModal from './ReportModal.jsx'
+import CalendarSaveModal from './CalendarSaveModal.jsx'
 
 function timeAgo(dateStr) {
   if (!dateStr) return ''
@@ -35,6 +38,8 @@ export default function PostDiscussionModal({ post, user, isOpen, onClose, onCom
   const [upvotedComments, setUpvotedComments] = useState({})
   const [reportTarget, setReportTarget] = useState(null)
   const [reportedMap, setReportedMap] = useState({})
+  const [showCalendarModal, setShowCalendarModal] = useState(false)
+  const [savedToCalendar, setSavedToCalendar] = useState(false)
 
   const loadComments = useCallback(async () => {
     if (!post?.id) return
@@ -229,6 +234,27 @@ export default function PostDiscussionModal({ post, user, isOpen, onClose, onCom
                       {t}
                     </span>
                   ))}
+                  <button
+                    type="button"
+                    onClick={() => setShowCalendarModal(true)}
+                    title="Save to my calendar"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 4,
+                      padding: '3px 9px',
+                      borderRadius: '9999px',
+                      border: savedToCalendar ? '1px solid #A7F3D0' : '1px solid #FECDD3',
+                      backgroundColor: savedToCalendar ? '#EDFAF4' : '#FFF5F5',
+                      color: savedToCalendar ? '#059669' : '#EB1C24',
+                      fontSize: 10.5,
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {savedToCalendar ? <Check size={10} /> : <CalendarPlus size={10} />}
+                    <span>{savedToCalendar ? 'Saved to Calendar' : 'Save to Calendar'}</span>
+                  </button>
                   <button
                     type="button"
                     onClick={() =>
@@ -487,6 +513,20 @@ export default function PostDiscussionModal({ post, user, isOpen, onClose, onCom
             setReportedMap((prev) => ({ ...prev, [`${tType}_${tId}`]: true }))
           }
         />
+
+        {showCalendarModal && (
+          <CalendarSaveModal
+            event={{
+              id: post.id,
+              title: post.title,
+              event_date: post.event_date || post.date_time || post.created_at || new Date().toISOString(),
+              venue: post.venue || 'TIET Campus',
+              society_name: post.society_name || 'CampusPulse',
+            }}
+            onClose={() => setShowCalendarModal(false)}
+            onSaved={() => setSavedToCalendar(true)}
+          />
+        )}
       </div>
     </AnimatePresence>
   )

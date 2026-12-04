@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { ChevronUp, MessageSquare, Flag } from 'lucide-react'
+import { ChevronUp, MessageSquare, Flag, CalendarPlus, Check } from 'lucide-react'
 import { postsApi } from '../api.js'
 import PostDiscussionModal from './PostDiscussionModal.jsx'
 import ReportModal from './ReportModal.jsx'
+import CalendarSaveModal from './CalendarSaveModal.jsx'
 
 function timeAgo(dateStr) {
   if (!dateStr) return ''
@@ -48,6 +49,8 @@ export default function PostCard({ post, user }) {
   const [showDiscussion, setShowDiscussion] = useState(false)
   const [showReportModal, setShowReportModal] = useState(false)
   const [reported, setReported] = useState(false)
+  const [showCalendarModal, setShowCalendarModal] = useState(false)
+  const [savedToCalendar, setSavedToCalendar] = useState(false)
   const [commentCount, setCommentCount] = useState(post.comment_count ?? 0)
 
   const handleUpvote = async (e) => {
@@ -200,7 +203,33 @@ export default function PostCard({ post, user }) {
               <span>{upvotes}</span>
             </button>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  setShowCalendarModal(true)
+                }}
+                title="Save to my calendar"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 4,
+                  color: savedToCalendar ? '#059669' : '#EB1C24',
+                  fontSize: 12,
+                  fontWeight: 600,
+                  background: savedToCalendar ? '#EDFAF4' : '#FFF5F5',
+                  border: savedToCalendar ? '1px solid #A7F3D0' : '1px solid #FECDD3',
+                  cursor: 'pointer',
+                  padding: '4px 10px',
+                  borderRadius: 9999,
+                  transition: 'all 0.15s ease',
+                }}
+              >
+                {savedToCalendar ? <Check size={13} /> : <CalendarPlus size={13} />}
+                <span>{savedToCalendar ? 'Saved' : 'Save to Calendar'}</span>
+              </button>
+
               <button
                 type="button"
                 onClick={(e) => {
@@ -276,6 +305,21 @@ export default function PostCard({ post, user }) {
         user={user}
         onSubmitted={() => setReported(true)}
       />
+
+      {/* Save to Calendar Modal */}
+      {showCalendarModal && (
+        <CalendarSaveModal
+          event={{
+            id: post.id,
+            title: post.title,
+            event_date: post.event_date || post.date_time || post.created_at || new Date().toISOString(),
+            venue: post.venue || 'TIET Campus',
+            society_name: post.society_name || 'CampusPulse',
+          }}
+          onClose={() => setShowCalendarModal(false)}
+          onSaved={() => setSavedToCalendar(true)}
+        />
+      )}
     </>
   )
 }
