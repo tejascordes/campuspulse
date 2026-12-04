@@ -106,7 +106,7 @@ export default function InviteModal({ event, onClose }) {
                   justifyContent: 'center',
                 }}
               >
-                <UserPlus size={17} style={{ color: '#FF385C' }} />
+                <UserPlus size={17} style={{ color: '#EB1C24' }} />
               </div>
               <h2 style={{ fontSize: 16, fontWeight: 800, color: '#222222', margin: 0, letterSpacing: '-0.02em' }}>
                 Invite Friends
@@ -272,9 +272,9 @@ export default function InviteModal({ event, onClose }) {
                 cursor: sending || sent || emails.length === 0 ? 'not-allowed' : 'pointer',
                 border: 'none',
                 transition: 'all 0.15s ease',
-                backgroundColor: sent ? '#EDFAF4' : '#FF385C',
+                backgroundColor: sent ? '#EDFAF4' : '#EB1C24',
                 color: sent ? '#10B981' : '#FFFFFF',
-                boxShadow: sent ? 'none' : '0 2px 8px rgba(255,56,92,0.30)',
+                boxShadow: sent ? 'none' : '0 2px 8px rgba(235,28,36,0.30)',
               }}
             >
               {sending ? (

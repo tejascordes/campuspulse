@@ -438,7 +438,7 @@ export default function ProfileView({ user, token, onLogout, onUpdateUser, onNav
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <Eye size={14} style={{ color: '#FF385C' }} />
+                <Eye size={14} style={{ color: '#EB1C24' }} />
                 <span style={{ fontSize: 11, fontWeight: 800, color: '#222222', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                   View Website As
                 </span>
@@ -450,7 +450,7 @@ export default function ProfileView({ user, token, onLogout, onUpdateUser, onNav
                   padding: '2px 8px',
                   borderRadius: '9999px',
                   backgroundColor: '#FFF5F5',
-                  color: '#FF385C',
+                  color: '#EB1C24',
                   border: '1px solid #FECDD3',
                 }}
               >
@@ -486,7 +486,7 @@ export default function ProfileView({ user, token, onLogout, onUpdateUser, onNav
                       boxShadow: isActive ? '0 2px 8px rgba(0,0,0,0.12)' : 'none',
                     }}
                   >
-                    <AcctIcon size={15} style={{ color: isActive ? '#FF385C' : '#717171' }} />
+                    <AcctIcon size={15} style={{ color: isActive ? '#EB1C24' : '#717171' }} />
                     <span style={{ fontSize: 12, fontWeight: 800 }}>{acct.label}</span>
                     <span style={{ fontSize: 9.5, opacity: isActive ? 0.8 : 0.65 }}>{acct.sub}</span>
                   </button>
@@ -560,7 +560,7 @@ export default function ProfileView({ user, token, onLogout, onUpdateUser, onNav
                       style={{
                         marginLeft: 6,
                         fontSize: 10,
-                        backgroundColor: '#FF385C',
+                        backgroundColor: '#EB1C24',
                         padding: '1px 6px',
                         borderRadius: 4,
                         fontWeight: 700,
@@ -622,10 +622,10 @@ export default function ProfileView({ user, token, onLogout, onUpdateUser, onNav
                   justifyContent: 'center',
                   fontSize: 18,
                   fontWeight: 800,
-                  color: '#FF385C',
+                  color: '#EB1C24',
                   flexShrink: 0,
                   backgroundColor: '#FFFFFF',
-                  border: '2.5px solid #FF385C',
+                  border: '2.5px solid #EB1C24',
                   letterSpacing: '-0.01em',
                   overflow: 'hidden',
                 }}
@@ -831,7 +831,7 @@ export default function ProfileView({ user, token, onLogout, onUpdateUser, onNav
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: '#FF385C',
+                    color: '#EB1C24',
                     flexShrink: 0,
                   }}
                 >
@@ -853,7 +853,7 @@ export default function ProfileView({ user, token, onLogout, onUpdateUser, onNav
                   padding: '2px 8px',
                   borderRadius: '9999px',
                   backgroundColor: '#FFF5F5',
-                  color: '#FF385C',
+                  color: '#EB1C24',
                   border: '1px solid #FECDD3',
                 }}
               >
@@ -886,7 +886,7 @@ export default function ProfileView({ user, token, onLogout, onUpdateUser, onNav
                       borderRadius: '9999px',
                       fontSize: 11.5,
                       fontWeight: 700,
-                      backgroundColor: '#FF385C',
+                      backgroundColor: '#EB1C24',
                       color: '#FFFFFF',
                       border: 'none',
                       cursor: 'pointer',
@@ -941,7 +941,7 @@ export default function ProfileView({ user, token, onLogout, onUpdateUser, onNav
                           boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
                         }}
                       >
-                        <span style={{ fontSize: 9.5, fontWeight: 800, color: '#FF385C', letterSpacing: '0.04em' }}>
+                        <span style={{ fontSize: 9.5, fontWeight: 800, color: '#EB1C24', letterSpacing: '0.04em' }}>
                           {monthShort}
                         </span>
                         <span style={{ fontSize: 15, fontWeight: 900, color: '#222222', lineHeight: 1.1 }}>
@@ -956,7 +956,7 @@ export default function ProfileView({ user, token, onLogout, onUpdateUser, onNav
                             style={{
                               fontSize: 10,
                               fontWeight: 800,
-                              color: '#FF385C',
+                              color: '#EB1C24',
                               textTransform: 'uppercase',
                               letterSpacing: '0.04em',
                             }}
@@ -996,7 +996,7 @@ export default function ProfileView({ user, token, onLogout, onUpdateUser, onNav
 
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 11, color: '#4B5563', fontWeight: 600 }}>
-                            <MapPin size={11} style={{ color: '#FF385C', flexShrink: 0 }} />
+                            <MapPin size={11} style={{ color: '#EB1C24', flexShrink: 0 }} />
                             <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                               {ev.venue || 'Thapar Campus'}
                             </span>
@@ -1121,7 +1121,7 @@ export default function ProfileView({ user, token, onLogout, onUpdateUser, onNav
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: '#FF385C',
+                    color: '#EB1C24',
                     flexShrink: 0,
                   }}
                 >
@@ -1273,7 +1273,7 @@ export default function ProfileView({ user, token, onLogout, onUpdateUser, onNav
                             cursor: 'pointer',
                             transition: 'all 0.15s ease',
                             backgroundColor: isSelected ? '#FFF5F5' : '#FFFFFF',
-                            border: isSelected ? '1.5px solid #FF385C' : '1px solid #DDDDDD',
+                            border: isSelected ? '1.5px solid #EB1C24' : '1px solid #DDDDDD',
                           }}
                         >
                           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -1282,7 +1282,7 @@ export default function ProfileView({ user, token, onLogout, onUpdateUser, onNav
                                 width: 32,
                                 height: 32,
                                 borderRadius: '9999px',
-                                backgroundColor: isSelected ? '#FF385C' : '#F3F4F6',
+                                backgroundColor: isSelected ? '#EB1C24' : '#F3F4F6',
                                 color: isSelected ? '#FFFFFF' : '#4B5563',
                                 display: 'flex',
                                 alignItems: 'center',
@@ -1307,7 +1307,7 @@ export default function ProfileView({ user, token, onLogout, onUpdateUser, onNav
                               fontWeight: 700,
                               padding: '3px 8px',
                               borderRadius: '9999px',
-                              backgroundColor: isSelected ? '#FF385C' : '#F3F4F6',
+                              backgroundColor: isSelected ? '#EB1C24' : '#F3F4F6',
                               color: isSelected ? '#FFFFFF' : '#4B5563',
                             }}
                           >
@@ -1325,7 +1325,7 @@ export default function ProfileView({ user, token, onLogout, onUpdateUser, onNav
                     <label style={{ fontSize: 12, fontWeight: 700, color: '#222222' }}>
                       3. Specific Role / Designation ({currentTierObj.shortLabel})
                     </label>
-                    <span style={{ fontSize: 11, color: '#FF385C', fontWeight: 600 }}>
+                    <span style={{ fontSize: 11, color: '#EB1C24', fontWeight: 600 }}>
                       {currentTierObj.approverDesc}
                     </span>
                   </div>
@@ -1383,7 +1383,7 @@ export default function ProfileView({ user, token, onLogout, onUpdateUser, onNav
                     type="checkbox"
                     checked={flairActive}
                     onChange={(e) => setFlairActive(e.target.checked)}
-                    style={{ width: 18, height: 18, cursor: 'pointer', accentColor: '#FF385C' }}
+                    style={{ width: 18, height: 18, cursor: 'pointer', accentColor: '#EB1C24' }}
                   />
                 </div>
 
@@ -1730,7 +1730,7 @@ export default function ProfileView({ user, token, onLogout, onUpdateUser, onNav
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: '#FF385C',
+                      color: '#EB1C24',
                       flexShrink: 0,
                     }}
                   >
@@ -1873,7 +1873,7 @@ export default function ProfileView({ user, token, onLogout, onUpdateUser, onNav
                             width: 48,
                             height: 48,
                             borderRadius: '9999px',
-                            border: '2px solid #FF385C',
+                            border: '2px solid #EB1C24',
                             overflow: 'hidden',
                             flexShrink: 0,
                           }}
@@ -2056,8 +2056,8 @@ export default function ProfileView({ user, token, onLogout, onUpdateUser, onNav
                       cursor: 'pointer',
                       transition: 'all 0.15s ease',
                       backgroundColor: isActive ? '#FFF5F5' : '#FFFFFF',
-                      border: isActive ? '1.5px solid #FF385C' : '1px solid #DDDDDD',
-                      boxShadow: isActive ? '0 2px 10px rgba(255,56,92,0.12)' : 'none',
+                      border: isActive ? '1.5px solid #EB1C24' : '1px solid #DDDDDD',
+                      boxShadow: isActive ? '0 2px 10px rgba(235,28,36,0.12)' : 'none',
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
@@ -2070,7 +2070,7 @@ export default function ProfileView({ user, token, onLogout, onUpdateUser, onNav
                           alignItems: 'center',
                           justifyContent: 'center',
                           flexShrink: 0,
-                          backgroundColor: isActive ? '#FF385C' : '#F7F7F7',
+                          backgroundColor: isActive ? '#EB1C24' : '#F7F7F7',
                           color: isActive ? '#FFFFFF' : '#717171',
                           transition: 'all 0.15s ease',
                           border: '1px solid #DDDDDD',
@@ -2099,7 +2099,7 @@ export default function ProfileView({ user, token, onLogout, onUpdateUser, onNav
                         width: 20,
                         height: 20,
                         borderRadius: '9999px',
-                        border: isActive ? '2px solid #FF385C' : '2px solid #DDDDDD',
+                        border: isActive ? '2px solid #EB1C24' : '2px solid #DDDDDD',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -2113,7 +2113,7 @@ export default function ProfileView({ user, token, onLogout, onUpdateUser, onNav
                             width: 10,
                             height: 10,
                             borderRadius: '9999px',
-                            backgroundColor: '#FF385C',
+                            backgroundColor: '#EB1C24',
                           }}
                         />
                       )}

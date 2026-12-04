@@ -112,7 +112,7 @@ export default function PostCard({ post, user }) {
               justifyContent: 'center',
               fontSize: 16,
               fontWeight: 800,
-              color: '#FF385C',
+              color: '#EB1C24',
               flexShrink: 0,
               position: 'absolute',
               bottom: -18,
@@ -190,10 +190,10 @@ export default function PostCard({ post, user }) {
                 fontWeight: 600,
                 cursor: voted ? 'default' : 'pointer',
                 transition: 'all 0.15s ease',
-                backgroundColor: voted ? '#FF385C' : '#FFFFFF',
+                backgroundColor: voted ? '#EB1C24' : '#FFFFFF',
                 color: voted ? '#FFFFFF' : '#222222',
                 border: voted ? 'none' : '1px solid #DDDDDD',
-                boxShadow: voted ? '0 2px 8px rgba(255,56,92,0.30)' : '0 1px 4px rgba(0,0,0,0.06)',
+                boxShadow: voted ? '0 2px 8px rgba(235,28,36,0.30)' : '0 1px 4px rgba(0,0,0,0.06)',
               }}
             >
               <ChevronUp size={14} strokeWidth={voted ? 2.5 : 2} />
@@ -212,7 +212,7 @@ export default function PostCard({ post, user }) {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: 4,
-                  color: reported ? '#FF385C' : '#9CA3AF',
+                  color: reported ? '#EB1C24' : '#9CA3AF',
                   fontSize: 12,
                   fontWeight: 600,
                   background: reported ? '#FFF5F5' : 'none',

@@ -61,7 +61,7 @@ export default function Navbar({ activeTab, onTabChange, user }) {
                     width: 4,
                     height: 4,
                     borderRadius: '9999px',
-                    backgroundColor: '#FF385C',
+                    backgroundColor: '#EB1C24',
                   }}
                   transition={{ type: 'spring', stiffness: 500, damping: 35 }}
                 />
@@ -71,7 +71,7 @@ export default function Navbar({ activeTab, onTabChange, user }) {
                 size={22}
                 strokeWidth={isActive ? 2.2 : 1.7}
                 style={{
-                  color: isActive ? '#FF385C' : '#717171',
+                  color: isActive ? '#EB1C24' : '#717171',
                   transition: 'color 0.15s ease',
                 }}
               />
@@ -79,7 +79,7 @@ export default function Navbar({ activeTab, onTabChange, user }) {
                 style={{
                   fontSize: 11,
                   fontWeight: isActive ? 700 : 500,
-                  color: isActive ? '#FF385C' : '#717171',
+                  color: isActive ? '#EB1C24' : '#717171',
                   letterSpacing: '-0.01em',
                   transition: 'color 0.15s ease, font-weight 0.15s ease',
                 }}

@@ -113,7 +113,7 @@ export default function EventCard({ event, onUpdate }) {
               border: '1px solid #DDDDDD',
             }}
           >
-            <div style={{ fontSize: 9, fontWeight: 700, color: '#FF385C', letterSpacing: '0.08em' }}>
+            <div style={{ fontSize: 9, fontWeight: 700, color: '#EB1C24', letterSpacing: '0.08em' }}>
               {monthStr}
             </div>
             <div style={{ fontSize: 18, fontWeight: 800, color: '#222222', lineHeight: 1.1 }}>
@@ -174,7 +174,7 @@ export default function EventCard({ event, onUpdate }) {
                 <Users size={11} style={{ color: '#717171' }} />
                 {registeredCount} / {maxCapacity} registered
               </span>
-              <span style={{ color: isAlmostFull ? '#FF385C' : '#717171', fontWeight: 700 }}>
+              <span style={{ color: isAlmostFull ? '#EB1C24' : '#717171', fontWeight: 700 }}>
                 {capacityPercent}% full
               </span>
             </div>
@@ -191,7 +191,7 @@ export default function EventCard({ event, onUpdate }) {
                 style={{
                   height: '100%',
                   borderRadius: '9999px',
-                  backgroundColor: '#FF385C',
+                  backgroundColor: '#EB1C24',
                   width: `${capacityPercent}%`,
                   transition: 'width 0.3s ease',
                 }}
@@ -255,7 +255,7 @@ export default function EventCard({ event, onUpdate }) {
                               fontSize: 11,
                               padding: '2px 8px',
                               borderRadius: 6,
-                              color: '#FF385C',
+                              color: '#EB1C24',
                               backgroundColor: '#FFF5F5',
                               flexShrink: 0,
                               fontWeight: 600,
@@ -310,9 +310,9 @@ export default function EventCard({ event, onUpdate }) {
                       border: '1px solid #10B981',
                     }
                   : {
-                      backgroundColor: '#FF385C',
+                      backgroundColor: '#EB1C24',
                       color: '#FFFFFF',
-                      boxShadow: '0 2px 8px rgba(255,56,92,0.30)',
+                      boxShadow: '0 2px 8px rgba(235,28,36,0.30)',
                     }),
               }}
             >

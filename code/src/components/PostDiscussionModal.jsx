@@ -150,7 +150,7 @@ export default function PostDiscussionModal({ post, user, isOpen, onClose, onCom
                   height: 36,
                   borderRadius: '9999px',
                   backgroundColor: '#FFF5F5',
-                  color: '#FF385C',
+                  color: '#EB1C24',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -250,7 +250,7 @@ export default function PostDiscussionModal({ post, user, isOpen, onClose, onCom
                       borderRadius: '9999px',
                       border: reportedMap[`POST_${post.id}`] ? '1px solid #FECDD3' : '1px solid #DDDDDD',
                       backgroundColor: reportedMap[`POST_${post.id}`] ? '#FFF5F5' : '#FFFFFF',
-                      color: reportedMap[`POST_${post.id}`] ? '#FF385C' : '#6B7280',
+                      color: reportedMap[`POST_${post.id}`] ? '#EB1C24' : '#6B7280',
                       fontSize: 10.5,
                       fontWeight: 700,
                       cursor: 'pointer',
@@ -283,7 +283,7 @@ export default function PostDiscussionModal({ post, user, isOpen, onClose, onCom
             {/* Comments List */}
             {loading ? (
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 120, gap: 8 }}>
-                <Loader2 size={18} className="animate-spin" style={{ color: '#FF385C' }} />
+                <Loader2 size={18} className="animate-spin" style={{ color: '#EB1C24' }} />
                 <span style={{ fontSize: 12, color: '#717171' }}>Loading discussion thread...</span>
               </div>
             ) : comments.length === 0 ? (
@@ -378,7 +378,7 @@ export default function PostDiscussionModal({ post, user, isOpen, onClose, onCom
                               padding: 0,
                               fontSize: 11,
                               fontWeight: 700,
-                              color: isUpvoted ? '#FF385C' : '#717171',
+                              color: isUpvoted ? '#EB1C24' : '#717171',
                             }}
                           >
                             <ChevronUp size={13} strokeWidth={isUpvoted ? 2.5 : 2} />
@@ -407,7 +407,7 @@ export default function PostDiscussionModal({ post, user, isOpen, onClose, onCom
                               padding: 0,
                               fontSize: 11,
                               fontWeight: 600,
-                              color: reportedMap[`COMMENT_${c.id}`] ? '#FF385C' : '#9CA3AF',
+                              color: reportedMap[`COMMENT_${c.id}`] ? '#EB1C24' : '#9CA3AF',
                             }}
                           >
                             <Flag size={11} />

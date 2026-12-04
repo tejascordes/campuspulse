@@ -7,8 +7,8 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Airbnb brand palette
-        rausch: '#FF5A5F',        // Primary red
+        // Brand palette (TIET Red #EB1C24)
+        rausch: '#EB1C24',        // Primary red
         babu: '#00A699',          // Teal accent
         arches: '#FC642D',        // Orange accent
         hof: '#484848',           // Dark text
@@ -37,8 +37,8 @@ export default {
         sans: ['DM Sans', 'system-ui', 'sans-serif'],
       },
       backgroundImage: {
-        'airbnb-gradient': 'linear-gradient(135deg, #FF5A5F 0%, #FC642D 100%)',
-        'logo-gradient': 'linear-gradient(135deg, #FF5A5F 0%, #FC642D 100%)',
+        'airbnb-gradient': 'linear-gradient(135deg, #EB1C24 0%, #C8141B 100%)',
+        'logo-gradient': 'linear-gradient(135deg, #EB1C24 0%, #C8141B 100%)',
       },
       borderRadius: {
         'xl': '0.75rem',

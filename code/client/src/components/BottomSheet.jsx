@@ -154,7 +154,7 @@ export default function BottomSheet({ pin, linkedEvents = [], onOpenLinkModal, o
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
               <span style={{ fontSize: 11, fontWeight: 800, color: '#374151', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'flex', alignItems: 'center', gap: 5 }}>
-                <Calendar size={12} style={{ color: '#FF385C' }} />
+                <Calendar size={12} style={{ color: '#EB1C24' }} />
                 Events at this Place ({linkedEvents.length})
               </span>
               {onOpenLinkModal && (
@@ -170,7 +170,7 @@ export default function BottomSheet({ pin, linkedEvents = [], onOpenLinkModal, o
                     fontSize: 11,
                     fontWeight: 700,
                     backgroundColor: '#FFF5F5',
-                    color: '#FF385C',
+                    color: '#EB1C24',
                     border: '1px solid #FECDD3',
                     cursor: 'pointer',
                   }}

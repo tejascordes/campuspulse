@@ -3,8 +3,8 @@
 
 /* ── Tailwind v4 Theme Variables ─────────────────────────────────────────── */
 @theme {
-  --color-coral: #FF385C;
-  --color-coral-hover: #E0314F;
+  --color-coral: #EB1C24;
+  --color-coral-hover: #C8141B;
   --color-hof: #222222;
   --color-foggy: #717171;
 
@@ -81,7 +81,7 @@ body {
 
 /* ── Signature Logo Gradient (Airbnb Coral) ────────────────────────────────── */
 .logo-gradient-text {
-  background: linear-gradient(135deg, #FF385C 0%, #E0314F 100%);
+  background: linear-gradient(135deg, #EB1C24 0%, #C8141B 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -104,13 +104,13 @@ body {
   background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
 }
 .hero-gradient-default {
-  background: linear-gradient(135deg, #FF385C 0%, #E0314F 100%);
+  background: linear-gradient(135deg, #EB1C24 0%, #C8141B 100%);
 }
 
 /* ── Standard Buttons ────────────────────────────────────────────────────── */
 /* Primary: Airbnb Coral pill */
 .btn-primary {
-  background-color: #FF385C;
+  background-color: #EB1C24;
   color: #FFFFFF;
   font-weight: 600;
   border-radius: 9999px;
@@ -118,11 +118,11 @@ body {
   border: none;
   cursor: pointer;
   transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
-  box-shadow: 0 2px 8px rgba(255,56,92,0.30);
+  box-shadow: 0 2px 8px rgba(235,28,36,0.30);
 }
 .btn-primary:hover {
-  background-color: #E0314F;
-  box-shadow: 0 4px 16px rgba(255,56,92,0.40);
+  background-color: #C8141B;
+  box-shadow: 0 4px 16px rgba(235,28,36,0.40);
 }
 .btn-primary:active {
   transform: scale(0.98);
@@ -161,7 +161,7 @@ body {
   text-decoration: underline;
 }
 .btn-ghost:hover {
-  color: #FF5A5F;
+  color: #EB1C24;
 }
 
 /* ── Bottom Sheet drag handle ────────────────────────────────────────────── */
@@ -288,8 +288,8 @@ body {
 }
 .input-standard::placeholder { color: #B0B0B0; }
 .input-standard:focus {
-  border-color: #FF5A5F;
-  box-shadow: 0 0 0 3px rgba(255,90,95,0.12);
+  border-color: #EB1C24;
+  box-shadow: 0 0 0 3px rgba(235,28,36,0.12);
 }
 
 /* ── Leaflet overrides (match campus map pastel green background) ─────────── */
@@ -342,7 +342,7 @@ body {
   color: #222222;
 }
 .story-avatar-active {
-  border-color: #FF385C;
+  border-color: #EB1C24;
   border-width: 2.5px;
   color: #222222;
 }

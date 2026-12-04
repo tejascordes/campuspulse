@@ -72,7 +72,7 @@ export default function FilterPills({ active, onChange }) {
             transition: 'all 0.15s ease',
           }}
         >
-          <SlidersHorizontal size={13} style={{ color: isFiltered ? '#FF385C' : '#717171' }} />
+          <SlidersHorizontal size={13} style={{ color: isFiltered ? '#EB1C24' : '#717171' }} />
           <span>Filters</span>
           <span
             style={{
@@ -111,7 +111,7 @@ export default function FilterPills({ active, onChange }) {
               borderRadius: '9999px',
               border: '1px solid #FECDD3',
               backgroundColor: '#FFF5F5',
-              color: '#FF385C',
+              color: '#EB1C24',
               fontSize: 11.5,
               fontWeight: 700,
               cursor: 'pointer',
@@ -166,7 +166,7 @@ export default function FilterPills({ active, onChange }) {
                 style={{
                   border: 'none',
                   background: 'none',
-                  color: '#FF385C',
+                  color: '#EB1C24',
                   fontSize: 11,
                   fontWeight: 700,
                   cursor: 'pointer',
@@ -209,7 +209,7 @@ export default function FilterPills({ active, onChange }) {
                   <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {cat}
                   </span>
-                  {isActive && <Check size={13} style={{ color: '#FF385C', flexShrink: 0 }} />}
+                  {isActive && <Check size={13} style={{ color: '#EB1C24', flexShrink: 0 }} />}
                 </button>
               )
             })}

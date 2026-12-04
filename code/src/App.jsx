@@ -28,7 +28,7 @@ class ErrorBoundary extends Component {
       return (
         <div className="h-full w-full flex flex-col items-center justify-center p-6 text-center bg-white" style={{ backgroundColor: '#FFFFFF' }}>
           <div style={{ maxWidth: 420 }}>
-            <div style={{ width: 52, height: 52, borderRadius: '9999px', backgroundColor: '#FFF1F2', color: '#E11D48', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', fontSize: 24 }}>
+            <div style={{ width: 52, height: 52, borderRadius: '9999px', backgroundColor: '#FFF1F2', color: '#EB1C24', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', fontSize: 24 }}>
               ⚠️
             </div>
             <h2 style={{ fontSize: 18, fontWeight: 800, color: '#111827', marginBottom: 8 }}>
@@ -46,13 +46,13 @@ class ErrorBoundary extends Component {
               style={{
                 padding: '9px 24px',
                 borderRadius: '9999px',
-                backgroundColor: '#FF385C',
+                backgroundColor: '#EB1C24',
                 color: '#FFFFFF',
                 fontWeight: 700,
                 fontSize: 13,
                 border: 'none',
                 cursor: 'pointer',
-                boxShadow: '0 2px 8px rgba(255, 56, 92, 0.25)',
+                boxShadow: '0 2px 8px rgba(235,28,36, 0.25)',
               }}
             >
               Reload App

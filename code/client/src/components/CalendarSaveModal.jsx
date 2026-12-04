@@ -119,7 +119,7 @@ export default function CalendarSaveModal({ event, onClose, onSaved }) {
                   justifyContent: 'center',
                 }}
               >
-                <CalendarIcon size={17} style={{ color: '#FF385C' }} />
+                <CalendarIcon size={17} style={{ color: '#EB1C24' }} />
               </div>
               <h2 style={{ fontSize: 16, fontWeight: 800, color: '#222222', margin: 0, letterSpacing: '-0.02em' }}>
                 Save to Calendar
@@ -190,7 +190,7 @@ export default function CalendarSaveModal({ event, onClose, onSaved }) {
                       textAlign: 'left',
                       transition: 'all 0.15s ease',
                       backgroundColor: isSelected ? '#FFF5F5' : '#FFFFFF',
-                      border: isSelected ? '1.5px solid #FF385C' : '1px solid #DDDDDD',
+                      border: isSelected ? '1.5px solid #EB1C24' : '1px solid #DDDDDD',
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -202,7 +202,7 @@ export default function CalendarSaveModal({ event, onClose, onSaved }) {
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          backgroundColor: isSelected ? '#FF385C' : '#F7F7F7',
+                          backgroundColor: isSelected ? '#EB1C24' : '#F7F7F7',
                           color: isSelected ? '#FFFFFF' : '#717171',
                           transition: 'all 0.15s ease',
                           border: '1px solid #DDDDDD',
@@ -221,7 +221,7 @@ export default function CalendarSaveModal({ event, onClose, onSaved }) {
                         width: 18,
                         height: 18,
                         borderRadius: '9999px',
-                        border: isSelected ? '2px solid #FF385C' : '2px solid #DDDDDD',
+                        border: isSelected ? '2px solid #EB1C24' : '2px solid #DDDDDD',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -230,7 +230,7 @@ export default function CalendarSaveModal({ event, onClose, onSaved }) {
                       }}
                     >
                       {isSelected && (
-                        <div style={{ width: 8, height: 8, borderRadius: '9999px', backgroundColor: '#FF385C' }} />
+                        <div style={{ width: 8, height: 8, borderRadius: '9999px', backgroundColor: '#EB1C24' }} />
                       )}
                     </div>
                   </button>
@@ -256,9 +256,9 @@ export default function CalendarSaveModal({ event, onClose, onSaved }) {
               cursor: saving || success ? 'not-allowed' : 'pointer',
               border: 'none',
               transition: 'all 0.15s ease',
-              backgroundColor: success ? '#EDFAF4' : '#FF385C',
+              backgroundColor: success ? '#EDFAF4' : '#EB1C24',
               color: success ? '#10B981' : '#FFFFFF',
-              boxShadow: success ? 'none' : '0 2px 8px rgba(255,56,92,0.30)',
+              boxShadow: success ? 'none' : '0 2px 8px rgba(235,28,36,0.30)',
             }}
           >
             {saving ? (

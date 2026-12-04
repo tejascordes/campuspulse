@@ -37,8 +37,8 @@ export default function StoriesRow({ onSocietyClick }) {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              backgroundColor: '#FF385C',
-              boxShadow: '0 2px 10px rgba(255,56,92,0.30)',
+              backgroundColor: '#EB1C24',
+              boxShadow: '0 2px 10px rgba(235,28,36,0.30)',
               transition: 'box-shadow 0.2s ease',
             }}
           >
@@ -52,7 +52,7 @@ export default function StoriesRow({ onSocietyClick }) {
               width: 12,
               height: 12,
               borderRadius: '9999px',
-              backgroundColor: '#FF385C',
+              backgroundColor: '#EB1C24',
               border: '2px solid #FFFFFF',
             }}
           />
@@ -90,8 +90,8 @@ export default function StoriesRow({ onSocietyClick }) {
                       fontSize: 13,
                       letterSpacing: '0.02em',
                       backgroundColor: '#FFFFFF',
-                      border: hasEvents ? '2px solid #FF385C' : '1px solid #DDDDDD',
-                      color: hasEvents ? '#FF385C' : '#717171',
+                      border: hasEvents ? '2px solid #EB1C24' : '1px solid #DDDDDD',
+                      color: hasEvents ? '#EB1C24' : '#717171',
                       transition: 'all 0.15s ease',
                       boxShadow: '0 1px 4px rgba(0,0,0,0.06)',
                     }}
@@ -112,7 +112,7 @@ export default function StoriesRow({ onSocietyClick }) {
                         justifyContent: 'center',
                         fontSize: 9,
                         fontWeight: 800,
-                        backgroundColor: '#FF385C',
+                        backgroundColor: '#EB1C24',
                         color: '#FFFFFF',
                         border: '2px solid #FFFFFF',
                         padding: '0 3px',

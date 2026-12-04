@@ -172,14 +172,28 @@ export default function FeedView({ token: _token, user, onNavigate }) {
 
           {/* Row 1: Logo + notification bell */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-            <div>
-              <h1 style={{ fontSize: 22, fontWeight: 900, letterSpacing: '-0.03em', margin: 0, lineHeight: 1 }}>
-                <span className="logo-gradient-text">Campus</span>
-                <span style={{ color: '#222222' }}>Pulse</span>
-              </h1>
-              <p style={{ fontSize: 11, color: '#717171', margin: '3px 0 0', fontWeight: 500 }}>
-                Thapar Institute of Engineering &amp; Technology
-              </p>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <img
+                src="/ti_logo.png"
+                alt="TIET Logo"
+                style={{
+                  width: 38,
+                  height: 38,
+                  borderRadius: 10,
+                  objectFit: 'cover',
+                  flexShrink: 0,
+                  boxShadow: '0 2px 8px rgba(235,28,36,0.22)',
+                }}
+              />
+              <div>
+                <h1 style={{ fontSize: 22, fontWeight: 900, letterSpacing: '-0.03em', margin: 0, lineHeight: 1 }}>
+                  <span style={{ color: '#EB1C24' }}>Campus</span>
+                  <span style={{ color: '#222222' }}>Pulse</span>
+                </h1>
+                <p style={{ fontSize: 11, color: '#717171', margin: '3px 0 0', fontWeight: 500 }}>
+                  Thapar Institute of Engineering &amp; Technology
+                </p>
+              </div>
             </div>
             <button
               style={{
@@ -206,7 +220,7 @@ export default function FeedView({ token: _token, user, onNavigate }) {
                   width: 7,
                   height: 7,
                   borderRadius: '9999px',
-                  backgroundColor: '#FF385C',
+                  backgroundColor: '#EB1C24',
                   border: '1.5px solid #FFFFFF',
                 }}
               />
@@ -224,7 +238,7 @@ export default function FeedView({ token: _token, user, onNavigate }) {
                 width: 32,
                 height: 32,
                 borderRadius: '9999px',
-                backgroundColor: '#FF385C',
+                backgroundColor: '#EB1C24',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -316,7 +330,7 @@ export default function FeedView({ token: _token, user, onNavigate }) {
           <div className="md:col-span-8">
             {loading ? (
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: 200, gap: 10 }}>
-                <Loader2 size={24} className="animate-spin" style={{ color: '#FF385C' }} />
+                <Loader2 size={24} className="animate-spin" style={{ color: '#EB1C24' }} />
                 <p style={{ fontSize: 13, color: '#717171' }}>Loading campus pulse…</p>
               </div>
             ) : feedMode === 'posts' ? (
@@ -486,7 +500,7 @@ export default function FeedView({ token: _token, user, onNavigate }) {
           alignItems: 'center',
           justifyContent: 'center',
           zIndex: 20,
-          boxShadow: '0 4px 16px rgba(255,56,92,0.40)',
+          boxShadow: '0 4px 16px rgba(235,28,36,0.40)',
         }}
         onClick={() => setShowCreateModal(true)}
       >
@@ -582,7 +596,7 @@ export default function FeedView({ token: _token, user, onNavigate }) {
                         height: 56,
                         borderRadius: '9999px',
                         backgroundColor: isPendingSociety ? '#FEF3C7' : '#FFF5F5',
-                        color: isPendingSociety ? '#D97706' : '#FF385C',
+                        color: isPendingSociety ? '#D97706' : '#EB1C24',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -675,7 +689,7 @@ export default function FeedView({ token: _token, user, onNavigate }) {
                             justifyContent: 'center',
                             fontWeight: 800,
                             fontSize: 16,
-                            color: '#FF385C',
+                            color: '#EB1C24',
                             overflow: 'hidden',
                             flexShrink: 0,
                           }}
@@ -774,7 +788,7 @@ export default function FeedView({ token: _token, user, onNavigate }) {
                           style={{
                             background: 'none',
                             border: 'none',
-                            color: '#FF385C',
+                            color: '#EB1C24',
                             cursor: 'pointer',
                             fontWeight: 600,
                             fontSize: 11,

@@ -19,7 +19,7 @@ import PostCard from './PostCard.jsx'
 function getSocietyGradient(name = '') {
   const gradients = [
     'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-    'linear-gradient(135deg, #FF385C 0%, #E0314F 100%)',
+    'linear-gradient(135deg, #EB1C24 0%, #C8141B 100%)',
     'linear-gradient(135deg, #11998e 0%, #38ef7d 100%)',
     'linear-gradient(135deg, #f7971e 0%, #ffd200 100%)',
     'linear-gradient(135deg, #a855f7 0%, #ec4899 100%)',
@@ -288,7 +288,7 @@ export default function SocietyHub({ societyName, onClose }) {
           <div style={{ flex: 1, overflowY: 'auto', padding: '16px 16px 80px', backgroundColor: '#FFFFFF' }}>
             {loading ? (
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: 200, gap: 10 }}>
-                <Loader2 size={24} className="animate-spin" style={{ color: '#FF385C' }} />
+                <Loader2 size={24} className="animate-spin" style={{ color: '#EB1C24' }} />
                 <p style={{ fontSize: 13, color: '#717171' }}>Loading society hub…</p>
               </div>
             ) : activeTab === 'events' ? (

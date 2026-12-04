@@ -220,7 +220,7 @@ export default function AdminView({ user: _user }) {
               style={{
                 padding: '14px 12px',
                 textAlign: 'center',
-                border: item.highlight ? '1.5px solid #FF385C' : '1px solid #DDDDDD',
+                border: item.highlight ? '1.5px solid #EB1C24' : '1px solid #DDDDDD',
                 backgroundColor: item.highlight ? '#FFF5F5' : '#F7F7F7',
               }}
             >
@@ -228,7 +228,7 @@ export default function AdminView({ user: _user }) {
                 style={{
                   fontSize: 22,
                   fontWeight: 900,
-                  color: item.highlight ? '#FF385C' : '#222222',
+                  color: item.highlight ? '#EB1C24' : '#222222',
                   margin: 0,
                   letterSpacing: '-0.02em',
                 }}
@@ -287,7 +287,7 @@ export default function AdminView({ user: _user }) {
                       fontWeight: 800,
                     backgroundColor: isActive
                       ? ((tab.id === 'approvals' && pendingApps.length > 0) || (tab.id === 'reports' && pendingReports.length > 0)
-                          ? '#FF385C'
+                          ? '#EB1C24'
                           : '#000000')
                       : ((tab.id === 'reports' && pendingReports.length > 0) || (tab.id === 'approvals' && pendingApps.length > 0)
                           ? '#FFF5F5'
@@ -295,7 +295,7 @@ export default function AdminView({ user: _user }) {
                     color: isActive
                       ? '#FFFFFF'
                       : ((tab.id === 'reports' && pendingReports.length > 0) || (tab.id === 'approvals' && pendingApps.length > 0)
-                          ? '#FF385C'
+                          ? '#EB1C24'
                           : '#717171'),
                     }}
                   >
@@ -310,7 +310,7 @@ export default function AdminView({ user: _user }) {
         {/* ── Tab Content ── */}
         {loading ? (
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: 200, gap: 10 }}>
-            <Loader2 size={24} className="animate-spin" style={{ color: '#FF385C' }} />
+            <Loader2 size={24} className="animate-spin" style={{ color: '#EB1C24' }} />
             <p style={{ fontSize: 13, color: '#717171' }}>Loading administration data…</p>
           </div>
         ) : activeTab === 'approvals' ? (
@@ -358,13 +358,13 @@ export default function AdminView({ user: _user }) {
                             height: 48,
                             borderRadius: '9999px',
                             backgroundColor: '#FFFFFF',
-                            border: '2px solid #FF385C',
+                            border: '2px solid #EB1C24',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
                             fontWeight: 800,
                             fontSize: 16,
-                            color: '#FF385C',
+                            color: '#EB1C24',
                             overflow: 'hidden',
                             flexShrink: 0,
                           }}
@@ -421,8 +421,8 @@ export default function AdminView({ user: _user }) {
                           fontSize: 12,
                           fontWeight: 700,
                           backgroundColor: '#FFFFFF',
-                          color: '#FF385C',
-                          border: '1px solid #FF385C',
+                          color: '#EB1C24',
+                          border: '1px solid #EB1C24',
                           cursor: 'pointer',
                           display: 'flex',
                           alignItems: 'center',
@@ -541,7 +541,7 @@ export default function AdminView({ user: _user }) {
                               padding: '2px 8px',
                               borderRadius: '9999px',
                               backgroundColor: isComment ? '#EFF6FF' : '#FFF5F5',
-                              color: isComment ? '#2563EB' : '#FF385C',
+                              color: isComment ? '#2563EB' : '#EB1C24',
                               border: `1px solid ${isComment ? '#BFDBFE' : '#FECDD3'}`,
                               display: 'inline-flex',
                               alignItems: 'center',
@@ -632,7 +632,7 @@ export default function AdminView({ user: _user }) {
                                 borderRadius: '9999px',
                                 fontSize: 12,
                                 fontWeight: 700,
-                                backgroundColor: '#FF385C',
+                                backgroundColor: '#EB1C24',
                                 color: '#FFFFFF',
                                 border: 'none',
                                 cursor: 'pointer',
@@ -672,7 +672,7 @@ export default function AdminView({ user: _user }) {
               >
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-                    <span style={{ fontSize: 12, fontWeight: 800, color: '#FF385C' }}>
+                    <span style={{ fontSize: 12, fontWeight: 800, color: '#EB1C24' }}>
                       {post.society_name}
                     </span>
                     <span style={{ fontSize: 11, color: '#717171' }}>· {post.category}</span>
@@ -696,7 +696,7 @@ export default function AdminView({ user: _user }) {
                     fontSize: 12,
                     fontWeight: 600,
                     backgroundColor: '#FFF5F5',
-                    color: '#FF385C',
+                    color: '#EB1C24',
                     border: '1px solid #FFE4E6',
                     cursor: 'pointer',
                     display: 'flex',

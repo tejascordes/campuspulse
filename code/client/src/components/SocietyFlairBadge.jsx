@@ -2,7 +2,7 @@ import { Crown, Shield, Users, Clock, CheckCircle2 } from 'lucide-react'
 
 // Color map for known campus societies to make flair tags visually distinct like Reddit
 const SOCIETY_COLORS = {
-  ccs: { bg: '#FFF1F2', text: '#E11D48', border: '#FECDD3', dot: '#FF385C' },
+  ccs: { bg: '#FFF1F2', text: '#EB1C24', border: '#FECDD3', dot: '#EB1C24' },
   owasp: { bg: '#ECFDF5', text: '#059669', border: '#A7F3D0', dot: '#10B981' },
   mudra: { bg: '#F5F3FF', text: '#7C3AED', border: '#DDD6FE', dot: '#8B5CF6' },
   trident: { bg: '#EFF6FF', text: '#2563EB', border: '#BFDBFE', dot: '#3B82F6' },

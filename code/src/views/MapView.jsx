@@ -92,8 +92,8 @@ function PinMarker({ pin, position, isSelected, eventCount, onClick }) {
         center={position}
         radius={isSelected ? 22 : eventCount > 0 ? 16 : 14}
         pathOptions={{
-          color: isSelected ? '#FF385C' : eventCount > 0 ? '#10B981' : '#1E293B',
-          fillColor: isSelected ? '#FF385C' : '#FFFFFF',
+          color: isSelected ? '#EB1C24' : eventCount > 0 ? '#10B981' : '#1E293B',
+          fillColor: isSelected ? '#EB1C24' : '#FFFFFF',
           fillOpacity: isSelected ? 0.35 : 0.95,
           weight: isSelected ? 3 : eventCount > 0 ? 2.5 : 2,
           opacity: 0.95,
@@ -106,7 +106,7 @@ function PinMarker({ pin, position, isSelected, eventCount, onClick }) {
         radius={isSelected ? 9 : 6}
         pathOptions={{
           color: '#FFFFFF',
-          fillColor: '#FF385C',
+          fillColor: '#EB1C24',
           fillOpacity: 1,
           weight: 2,
           opacity: 1,
@@ -343,10 +343,10 @@ export default function MapView({ token: _token, user }) {
                 borderRadius: '9999px',
                 fontSize: 12,
                 fontWeight: 700,
-                backgroundColor: '#FF385C',
-                border: '1px solid #FF385C',
+                backgroundColor: '#EB1C24',
+                border: '1px solid #EB1C24',
                 color: '#FFFFFF',
-                boxShadow: '0 2px 8px rgba(255,56,92,0.28)',
+                boxShadow: '0 2px 8px rgba(235,28,36,0.28)',
                 cursor: 'pointer',
                 transition: 'all 0.2s ease',
               }}
@@ -373,7 +373,7 @@ export default function MapView({ token: _token, user }) {
                 transition: 'all 0.2s ease',
               }}
             >
-              <Compass size={14} style={{ color: '#FF385C' }} />
+              <Compass size={14} style={{ color: '#EB1C24' }} />
               <span>Reset View</span>
             </button>
             <button
@@ -452,7 +452,7 @@ export default function MapView({ token: _token, user }) {
                   width: 30,
                   height: 30,
                   borderRadius: '9999px',
-                  backgroundColor: '#FF385C',
+                  backgroundColor: '#EB1C24',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -513,7 +513,7 @@ export default function MapView({ token: _token, user }) {
                     transition: 'all 0.15s ease',
                   }}
                 >
-                  <div style={{ width: 6, height: 6, borderRadius: '9999px', backgroundColor: '#FF385C' }} />
+                  <div style={{ width: 6, height: 6, borderRadius: '9999px', backgroundColor: '#EB1C24' }} />
                   <span>{cat}</span>
                 </button>
               )
@@ -575,7 +575,7 @@ export default function MapView({ token: _token, user }) {
               }}
             >
               <div style={{ textAlign: 'center' }}>
-                <Loader2 size={24} className="animate-spin" style={{ color: '#FF385C', margin: '0 auto 8px' }} />
+                <Loader2 size={24} className="animate-spin" style={{ color: '#EB1C24', margin: '0 auto 8px' }} />
                 <p style={{ fontSize: 13, color: '#717171' }}>Loading campus map…</p>
               </div>
             </div>
@@ -610,7 +610,7 @@ export default function MapView({ token: _token, user }) {
                 width: 30,
                 height: 30,
                 borderRadius: '9999px',
-                backgroundColor: '#FF385C',
+                backgroundColor: '#EB1C24',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -669,8 +669,8 @@ export default function MapView({ token: _token, user }) {
                 padding: '12px 14px',
                 borderRadius: 12,
                 backgroundColor: '#FFF5F5',
-                border: '1.5px solid #FF385C',
-                boxShadow: '0 2px 10px rgba(255,56,92,0.1)',
+                border: '1.5px solid #EB1C24',
+                boxShadow: '0 2px 10px rgba(235,28,36,0.1)',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 8,
@@ -678,7 +678,7 @@ export default function MapView({ token: _token, user }) {
             >
               <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 }}>
                 <div style={{ minWidth: 0 }}>
-                  <span style={{ fontSize: 10, fontWeight: 800, color: '#FF385C', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                  <span style={{ fontSize: 10, fontWeight: 800, color: '#EB1C24', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                     Selected Place · {selectedPin.category}
                   </span>
                   <h4 style={{ fontSize: 13.5, fontWeight: 800, color: '#222222', margin: '2px 0 0', lineHeight: 1.25 }}>
@@ -696,7 +696,7 @@ export default function MapView({ token: _token, user }) {
                     borderRadius: '9999px',
                     fontSize: 11,
                     fontWeight: 700,
-                    backgroundColor: '#FF385C',
+                    backgroundColor: '#EB1C24',
                     color: '#FFFFFF',
                     border: 'none',
                     cursor: 'pointer',
@@ -774,8 +774,8 @@ export default function MapView({ token: _token, user }) {
                     cursor: 'pointer',
                     transition: 'all 0.15s ease',
                     backgroundColor: isSelected ? '#FFF5F5' : '#FFFFFF',
-                    border: isSelected ? '1.5px solid #FF385C' : '1px solid #DDDDDD',
-                    boxShadow: isSelected ? '0 2px 12px rgba(255,56,92,0.14)' : '0 1px 4px rgba(0,0,0,0.06)',
+                    border: isSelected ? '1.5px solid #EB1C24' : '1px solid #DDDDDD',
+                    boxShadow: isSelected ? '0 2px 12px rgba(235,28,36,0.14)' : '0 1px 4px rgba(0,0,0,0.06)',
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4, gap: 6 }}>
@@ -831,7 +831,7 @@ export default function MapView({ token: _token, user }) {
                         fontSize: 10.5,
                         fontWeight: 700,
                         backgroundColor: '#FFFFFF',
-                        color: '#FF385C',
+                        color: '#EB1C24',
                         border: '1px solid #FECDD3',
                         cursor: 'pointer',
                         flexShrink: 0,
@@ -886,7 +886,7 @@ export default function MapView({ token: _token, user }) {
                     height: 34,
                     borderRadius: '9999px',
                     backgroundColor: '#FFF5F5',
-                    color: '#FF385C',
+                    color: '#EB1C24',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',

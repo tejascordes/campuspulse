@@ -177,7 +177,7 @@ export default function LoginView({ onLogin }) {
           width: 360,
           height: 360,
           borderRadius: '9999px',
-          background: 'radial-gradient(circle, rgba(255,56,92,0.06) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(235,28,36,0.06) 0%, transparent 70%)',
           pointerEvents: 'none',
         }}
       />
@@ -185,21 +185,19 @@ export default function LoginView({ onLogin }) {
       {/* Logo */}
       <div className="text-center mb-6">
         <div style={{ marginBottom: 8 }}>
-          <div
+          <img
+            src="/ti_logo.png"
+            alt="TIET CampusPulse Logo"
             style={{
-              width: 52,
-              height: 52,
-              borderRadius: '9999px',
-              backgroundColor: '#FF385C',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
+              width: 56,
+              height: 56,
+              borderRadius: 14,
+              objectFit: 'cover',
+              display: 'block',
               margin: '0 auto 12px',
-              boxShadow: '0 4px 16px rgba(255,56,92,0.35)',
+              boxShadow: '0 4px 16px rgba(235,28,36,0.32)',
             }}
-          >
-            <span style={{ color: '#FFFFFF', fontSize: 22, fontWeight: 900 }}>⌘</span>
-          </div>
+          />
         </div>
         <h1
           style={{
@@ -397,9 +395,9 @@ export default function LoginView({ onLogin }) {
                   fontSize: 12,
                   padding: '10px 14px',
                   borderRadius: 8,
-                  color: '#FF385C',
-                  backgroundColor: 'rgba(255,56,92,0.07)',
-                  border: '1px solid rgba(255,56,92,0.18)',
+                  color: '#EB1C24',
+                  backgroundColor: 'rgba(235,28,36,0.07)',
+                  border: '1px solid rgba(235,28,36,0.18)',
                   margin: 0,
                 }}
                 initial={{ opacity: 0, height: 0 }}

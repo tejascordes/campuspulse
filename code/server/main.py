@@ -54,7 +54,7 @@ SEED_PINS = [
     dict(name="Venture Lab, STEP, TIFAC-CORE & Health Centre", category="Society Hub", latitude=368.0, longitude=650.0,
          rating=4.8, distance_metric="North-East Innovation Zone", description="Innovation, entrepreneurship & wellness group: Venture Lab, STEP Complex, TIFAC-CORE, Science & Tech Park, and Campus Health Centre (Dispensary).", icon_color="#9D4EDD"),
     dict(name="Open Air Theatre (OAT), COS & Fete Area", category="Society Hub", latitude=305.0, longitude=295.0,
-         rating=4.9, distance_metric="West Cultural & Activity Hub", description="Student cultural & shopping complex: Open Air Theatre (OAT), COS Market & Student Activity Centre, Fete Area, and State Bank of India branch.", icon_color="#FF385C"),
+         rating=4.9, distance_metric="West Cultural & Activity Hub", description="Student cultural & shopping complex: Open Air Theatre (OAT), COS Market & Student Activity Centre, Fete Area, and State Bank of India branch.", icon_color="#EB1C24"),
     dict(name="Dining Hubs: Kravings, Canteen, Aahar & TSLAS Canteen", category="Food", latitude=222.0, longitude=518.0,
          rating=4.7, distance_metric="Central Dining Corridor", description="Grouped campus eateries & cafeterias: Kravings Food Court, Central Canteen, Aahar, Verka Booth, COS Food Stalls, and TSLAS Canteen.", icon_color="#FF9500"),
     dict(name="Outdoor Sports: Synthetic Track, Cricket & Tennis", category="Sports", latitude=340.0, longitude=350.0,

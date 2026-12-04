@@ -4,9 +4,14 @@ This document summarizes the recent commits and updates on `main` for **CampusPu
 
 ---
 
-## Dec 04, 2026 — SRS v2.0 Update, Filters Dropdown, Content Reporting, Account Switcher & Event Linking
+## Dec 04, 2026 — TIET Brand Logo, `#EB1C24` Theme, SRS v2.0, Filters Dropdown, Content Reporting, Account Switcher & Event Linking
 
-### Comprehensive SRS v2.0 Update (Markdown, MkDocs & PDF)
+### Official Thapar `ti` Logo & `#EB1C24` Brand Palette
+**Scope:** `code/public/ti_logo.png`, `code/client/public/ti_logo.png`, `code/index.html`, `code/client/index.html`, `code/tailwind.config.js`, `code/src/**`, `code/client/src/**`, `code/server/main.py`
+- Installed the uploaded Thapar `ti` logo as `/ti_logo.png` (browser favicon in `index.html`, primary mark on `LoginView.jsx`, and header logo beside **CampusPulse** in `FeedView.jsx`).
+- Updated all primary red accents, gradients, shadows, borders, and focus rings across CSS tokens, Tailwind config, components, views, and mock/server seeds from coral (`#FF385C`) to Thapar Red (`#EB1C24`, hover `#C8141B`).
+
+### Comprehensive SRS v2.0 Update (Markdown, MkDocs & PDF) (`b0695c6`)
 **Scope:** `project-report-prototype-stage/srs.md`, `docs/project-report-prototype-stage/srs.md`, `generate_srs_pdf.py`, `CampusPulse_SRS_Document.pdf`, `assets/srs_diagrams/*.png`
 - Updated SRS to **Version 2.0** aligned with the **TIET UCS503P** project template (`tiet-ucs503/ucs503p-202627odd-template`).
 - Documented **Project Scope** (in-scope / out-of-scope), **Project Objectives & Measurable Evaluation Criteria**, **Stakeholders & User Classes**, **Key Features (`SF-01`–`SF-09`)**, **Functional (`FR-01`–`FR-12`) & Non-Functional (`NFR-01`–`NFR-08`) Requirements**, **Constraints, Assumptions & Business Rules**, and updated **Mermaid + Matplotlib diagrams** (Architecture, Role/Flair Hierarchy, ERD, Use-Case, Activity & Reporting Sequence).
