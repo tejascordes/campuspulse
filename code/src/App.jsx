@@ -5,6 +5,7 @@ import MapView from './views/MapView.jsx'
 import ProfileView from './views/ProfileView.jsx'
 import LoginView from './views/LoginView.jsx'
 import AdminView from './views/AdminView.jsx'
+import { OnboardingView } from './views/OnboardingView.jsx'
 
 import { API_URL } from './api.js'
 export { API_URL }
@@ -95,6 +96,17 @@ export default function App() {
 
   if (!token) {
     return <LoginView onLogin={handleLogin} />
+  }
+
+  if (user?.needs_onboarding) {
+    return (
+      <OnboardingView
+        user={user}
+        token={token}
+        onComplete={updateUser}
+        onLogout={handleLogout}
+      />
+    )
   }
 
   return (

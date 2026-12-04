@@ -6,6 +6,12 @@ This document summarizes the recent commits and updates on `main` for **CampusPu
 
 ## Dec 04, 2026 — Repo Cleanup, TIET Brand Logo, `#EB1C24` Theme, SRS v2.0, Filters Dropdown, Content Reporting, Account Switcher & Event Linking
 
+### Presentation Onboarding Flow (`firstlogin@thapar.edu`)
+**Scope:** `code/src/views/OnboardingView.jsx`, `code/src/App.jsx`, `code/src/api.js`, `code/src/mockData.js`
+- Added a dedicated 3-step onboarding wizard (`OnboardingView.jsx`) triggered whenever logging in or registering with `firstlogin@thapar.edu` for presentation/demo walkthroughs.
+- Collects **Academic Year**, **Branch / Department**, and **Campus Societies** (plus optional society role/flair), followed by a concise **Platform Tour** highlighting Campus Buzz & Filters, the 15-Cluster TIET Map, Saved Schedule & 3-Tier Privacy, and Society Flairs & Role Switcher.
+- Preserved `demo@thapar.edu` and all other accounts to drop straight into the main feed without interruption.
+
 ### Repository Structure Cleanup
 **Scope:** Removed redundant `code/client/` duplicate frontend mirror (`45` files)
 - Standardized on a single frontend source tree under `code/` (`code/src/`, `code/public/`, `code/server/`) while keeping the full UCS503P template structure (`docs/`, `journals/`, `project-proposal/`, `project-report-*`, `mkdocs.yml`) intact.

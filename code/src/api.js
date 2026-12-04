@@ -262,11 +262,20 @@ export async function request(config) {
 }
 
 // Standardized Feature APIs
+const isFirstLoginEmail = (email) => (email || '').toLowerCase().trim() === 'firstlogin@thapar.edu'
+
 export const authApi = {
   login: async (credentials) => {
     try {
       const res = await apiClient.post('/api/auth/login', credentials)
-      return res.data
+      const needsOnboarding = isFirstLoginEmail(credentials.email || res.data?.user?.email)
+      return {
+        ...res.data,
+        user: {
+          ...res.data.user,
+          needs_onboarding: needsOnboarding,
+        },
+      }
     } catch (err) {
       triggerFallbackMode('Auth Server Unavailable')
       return mockStore.login(credentials.email, credentials.password, credentials.name, credentials.account_type, credentials.society_name, credentials.logo_url)
@@ -287,6 +296,7 @@ export const authApi = {
           society_name: localResult.user.society_name,
           society_status: localResult.user.society_status,
           auth_provider: 'google',
+          needs_onboarding: localResult.user.needs_onboarding,
         },
       }
     } catch (err) {
@@ -297,21 +307,33 @@ export const authApi = {
   register: async (userData) => {
     try {
       const res = await apiClient.post('/api/auth/register', userData)
-      return res.data
+      const needsOnboarding = isFirstLoginEmail(userData.email || res.data?.user?.email)
+      return {
+        ...res.data,
+        user: {
+          ...res.data.user,
+          needs_onboarding: needsOnboarding,
+        },
+      }
     } catch (err) {
       triggerFallbackMode('Auth Server Unavailable')
       return mockStore.register(userData.name, userData.email, userData.account_type, userData.society_name, userData.logo_url)
     }
   },
   updateProfile: async (data, token) => {
+    const localUpdated = mockStore.updateProfile(data)
     try {
       const res = await apiClient.patch('/api/auth/profile', data, {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       })
-      return res.data
+      return {
+        ...localUpdated,
+        ...res.data,
+        ...data,
+      }
     } catch (err) {
       triggerFallbackMode('Profile Sync Unavailable')
-      return mockStore.updateProfile(data)
+      return localUpdated
     }
   },
   updateFlair: async (flairData) => {

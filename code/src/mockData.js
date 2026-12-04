@@ -1056,6 +1056,7 @@ class MockStore {
       society_name ||
       (isSociety ? (knownSoc ? knownSoc.toUpperCase() : name || "CCS") : null)
 
+    const needsOnboarding = cleanEmail === "firstlogin@thapar.edu"
     const u = {
       ...this.user,
       id: this.user?.id || Date.now(),
@@ -1070,6 +1071,7 @@ class MockStore {
       society_name: isAdmin ? "System Administration" : (isSociety ? socName : null),
       society_status: isAdmin ? "APPROVED" : (isSociety ? (this.user?.society_status || "APPROVED") : null),
       logo_url: logo_url || this.user?.logo_url || null,
+      needs_onboarding: needsOnboarding,
     }
     this.user = u
     this.persist()
@@ -1111,6 +1113,7 @@ class MockStore {
       society_name ||
       (isSociety ? (knownSoc ? knownSoc.toUpperCase() : name || "CCS") : null)
 
+    const needsOnboarding = cleanEmail === "firstlogin@thapar.edu"
     const u = {
       ...this.user,
       id: this.user?.id || Date.now(),
@@ -1127,6 +1130,7 @@ class MockStore {
       logo_url: picture || logo_url || this.user?.logo_url || null,
       avatar_url: picture || logo_url || this.user?.avatar_url || null,
       auth_provider: "google",
+      needs_onboarding: needsOnboarding,
     }
     this.user = u
     this.persist()
@@ -1143,6 +1147,7 @@ class MockStore {
     const isSociety = !isAdmin && (account_type === "society" || Boolean(society_name))
     const socName = society_name || (isSociety ? name : null)
 
+    const needsOnboarding = cleanEmail === "firstlogin@thapar.edu"
     const u = {
       id: Date.now(),
       name: isAdmin ? "Tejas Korde (System Admin)" : (name || (socName ? `${socName} Official` : "Campus Student")),
@@ -1154,6 +1159,7 @@ class MockStore {
       logo_url: logo_url || null,
       default_calendar_privacy: "CLOSE_FRIENDS",
       bio: isAdmin ? "System Administrator" : (isSociety ? `Official ${socName || name} Society Account` : "Thapar Institute Student"),
+      needs_onboarding: needsOnboarding,
     }
 
     // If a new society registered, create a pending application for admin review
