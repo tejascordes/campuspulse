@@ -50,6 +50,48 @@ export default function FeedView({ token: _token, user, onNavigate }) {
   const [loading, setLoading] = useState(true)
   const [selectedSociety, setSelectedSociety] = useState(null)
   const [showCreateModal, setShowCreateModal] = useState(false)
+  const [showNotifications, setShowNotifications] = useState(false)
+  const [notifications, setNotifications] = useState([
+    {
+      id: 1,
+      title: 'HackThapar 2025 — Registration Open',
+      desc: 'CCS posted a new 36-hour hackathon announcement.',
+      time: '12m ago',
+      mode: 'posts',
+      read: false,
+    },
+    {
+      id: 2,
+      title: 'Upcoming Society Events',
+      desc: 'Check new workshops & cultural nights happening this week.',
+      time: '1h ago',
+      mode: 'events',
+      read: false,
+    },
+    {
+      id: 3,
+      title: 'Society Flairs Active',
+      desc: 'Your society badge now appears next to your comments in discussions.',
+      time: '3h ago',
+      mode: 'posts',
+      read: true,
+    },
+  ])
+  const notifRef = useRef(null)
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (notifRef.current && !notifRef.current.contains(e.target)) {
+        setShowNotifications(false)
+      }
+    }
+    if (showNotifications) {
+      document.addEventListener('mousedown', handleClickOutside)
+    }
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [showNotifications])
+
+  const unreadCount = notifications.filter((n) => !n.read).length
 
   // Society identity from logged in user account
   const currentSocietyName = user?.society_name || user?.name || 'CCS'
@@ -195,36 +237,163 @@ export default function FeedView({ token: _token, user, onNavigate }) {
                 </p>
               </div>
             </div>
-            <button
-              style={{
-                width: 38,
-                height: 38,
-                borderRadius: '9999px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: 'pointer',
-                border: '1px solid #DDDDDD',
-                backgroundColor: '#FFFFFF',
-                color: '#222222',
-                position: 'relative',
-                boxShadow: '0 1px 4px rgba(0,0,0,0.06)',
-              }}
-            >
-              <Bell size={16} />
-              <span
+            <div ref={notifRef} style={{ position: 'relative' }}>
+              <button
+                type="button"
+                onClick={() => setShowNotifications((prev) => !prev)}
+                aria-label="Notifications"
                 style={{
-                  position: 'absolute',
-                  top: 8,
-                  right: 8,
-                  width: 7,
-                  height: 7,
+                  width: 38,
+                  height: 38,
                   borderRadius: '9999px',
-                  backgroundColor: '#EB1C24',
-                  border: '1.5px solid #FFFFFF',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  border: showNotifications ? '1px solid #EB1C24' : '1px solid #DDDDDD',
+                  backgroundColor: showNotifications ? '#FFF5F5' : '#FFFFFF',
+                  color: showNotifications ? '#EB1C24' : '#222222',
+                  position: 'relative',
+                  boxShadow: '0 1px 4px rgba(0,0,0,0.06)',
                 }}
-              />
-            </button>
+              >
+                <Bell size={16} />
+                {unreadCount > 0 && (
+                  <span
+                    style={{
+                      position: 'absolute',
+                      top: 8,
+                      right: 8,
+                      width: 7,
+                      height: 7,
+                      borderRadius: '9999px',
+                      backgroundColor: '#EB1C24',
+                      border: '1.5px solid #FFFFFF',
+                    }}
+                  />
+                )}
+              </button>
+
+              {showNotifications && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    right: 0,
+                    top: 46,
+                    width: 320,
+                    maxWidth: 'calc(100vw - 32px)',
+                    backgroundColor: '#FFFFFF',
+                    borderRadius: 18,
+                    border: '1px solid #DDDDDD',
+                    boxShadow: '0 12px 32px rgba(0,0,0,0.12)',
+                    zIndex: 60,
+                    overflow: 'hidden',
+                  }}
+                >
+                  <div
+                    style={{
+                      padding: '12px 14px',
+                      borderBottom: '1px solid #EFEFEF',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      backgroundColor: '#FAFAFA',
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                      <span style={{ fontSize: 13, fontWeight: 800, color: '#222222' }}>
+                        Notifications
+                      </span>
+                      {unreadCount > 0 && (
+                        <span
+                          style={{
+                            fontSize: 10,
+                            fontWeight: 700,
+                            padding: '1px 6px',
+                            borderRadius: '9999px',
+                            backgroundColor: '#EB1C24',
+                            color: '#FFFFFF',
+                          }}
+                        >
+                          {unreadCount} new
+                        </span>
+                      )}
+                    </div>
+                    {unreadCount > 0 && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setNotifications((prev) => prev.map((n) => ({ ...n, read: true })))
+                        }
+                        style={{
+                          fontSize: 11,
+                          fontWeight: 700,
+                          color: '#EB1C24',
+                          background: 'none',
+                          border: 'none',
+                          cursor: 'pointer',
+                          padding: 0,
+                        }}
+                      >
+                        Mark all read
+                      </button>
+                    )}
+                  </div>
+
+                  <div style={{ maxHeight: 280, overflowY: 'auto' }}>
+                    {notifications.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => {
+                          setNotifications((prev) =>
+                            prev.map((n) => (n.id === item.id ? { ...n, read: true } : n))
+                          )
+                          if (item.mode) setFeedMode(item.mode)
+                          setShowNotifications(false)
+                        }}
+                        style={{
+                          width: '100%',
+                          textAlign: 'left',
+                          padding: '11px 14px',
+                          border: 'none',
+                          borderBottom: '1px solid #F3F3F3',
+                          backgroundColor: item.read ? '#FFFFFF' : '#FFF9F9',
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'flex-start',
+                          gap: 10,
+                        }}
+                      >
+                        <span
+                          style={{
+                            width: 7,
+                            height: 7,
+                            borderRadius: '9999px',
+                            marginTop: 5,
+                            flexShrink: 0,
+                            backgroundColor: item.read ? '#E5E7EB' : '#EB1C24',
+                          }}
+                        />
+                        <div style={{ minWidth: 0, flex: 1 }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
+                            <span style={{ fontSize: 12.5, fontWeight: 700, color: '#222222' }}>
+                              {item.title}
+                            </span>
+                            <span style={{ fontSize: 10.5, color: '#888888', flexShrink: 0 }}>
+                              {item.time}
+                            </span>
+                          </div>
+                          <p style={{ fontSize: 11.5, color: '#616161', margin: '3px 0 0', lineHeight: 1.35 }}>
+                            {item.desc}
+                          </p>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Row 2: Airbnb search pill */}
