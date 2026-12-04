@@ -4,9 +4,13 @@ This document summarizes the recent commits and updates on `main` for **CampusPu
 
 ---
 
-## Dec 04, 2026 — TIET Brand Logo, `#EB1C24` Theme, SRS v2.0, Filters Dropdown, Content Reporting, Account Switcher & Event Linking
+## Dec 04, 2026 — Repo Cleanup, TIET Brand Logo, `#EB1C24` Theme, SRS v2.0, Filters Dropdown, Content Reporting, Account Switcher & Event Linking
 
-### Official Thapar `ti` Logo & `#EB1C24` Brand Palette
+### Repository Structure Cleanup
+**Scope:** Removed redundant `code/client/` duplicate frontend mirror (`45` files)
+- Standardized on a single frontend source tree under `code/` (`code/src/`, `code/public/`, `code/server/`) while keeping the full UCS503P template structure (`docs/`, `journals/`, `project-proposal/`, `project-report-*`, `mkdocs.yml`) intact.
+
+### Official Thapar `ti` Logo & `#EB1C24` Brand Palette (`46e4b9a`)
 **Scope:** `code/public/ti_logo.png`, `code/client/public/ti_logo.png`, `code/index.html`, `code/client/index.html`, `code/tailwind.config.js`, `code/src/**`, `code/client/src/**`, `code/server/main.py`
 - Installed the uploaded Thapar `ti` logo as `/ti_logo.png` (browser favicon in `index.html`, primary mark on `LoginView.jsx`, and header logo beside **CampusPulse** in `FeedView.jsx`).
 - Updated all primary red accents, gradients, shadows, borders, and focus rings across CSS tokens, Tailwind config, components, views, and mock/server seeds from coral (`#FF385C`) to Thapar Red (`#EB1C24`, hover `#C8141B`).
