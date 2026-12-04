@@ -155,9 +155,9 @@ export function OnboardingView({ user, token, onComplete, onLogout }) {
   ]
 
   return (
-    <div className="min-h-screen bg-[#F7F7F7] flex flex-col justify-between px-4 py-6 sm:py-10">
+    <div className="h-full w-full overflow-y-auto bg-[#F7F7F7] flex flex-col justify-between px-4 py-6 sm:py-8">
       {/* Top Brand Header */}
-      <header className="max-w-3xl w-full mx-auto flex items-center justify-between mb-6">
+      <header className="max-w-3xl w-full mx-auto flex items-center justify-between mb-6 shrink-0">
         <div className="flex items-center gap-3">
           <img
             src="/ti_logo.png"
@@ -190,7 +190,7 @@ export function OnboardingView({ user, token, onComplete, onLogout }) {
       </header>
 
       {/* Main Wizard Card */}
-      <main className="max-w-3xl w-full mx-auto bg-white rounded-3xl border border-[#DDDDDD] shadow-sm overflow-hidden">
+      <main className="max-w-3xl w-full mx-auto bg-white rounded-3xl border border-[#DDDDDD] shadow-sm overflow-clip shrink-0">
         {/* Stepper Bar */}
         <div className="px-6 sm:px-8 pt-6 pb-5 border-b border-[#EFEFEF] bg-[#FAFAFA]">
           <div className="flex items-center justify-between gap-2">
@@ -493,7 +493,7 @@ export function OnboardingView({ user, token, onComplete, onLogout }) {
         </div>
 
         {/* Footer Navigation */}
-        <div className="px-6 sm:px-8 py-4 border-t border-[#EFEFEF] bg-[#FAFAFA] flex items-center justify-between">
+        <div className="sticky bottom-0 z-10 px-6 sm:px-8 py-4 border-t border-[#EFEFEF] bg-[#FAFAFA] flex items-center justify-between">
           {step > 1 ? (
             <button
               type="button"
