@@ -26,8 +26,8 @@
 │   ├── architecture.md                # System architecture documentation
 │   ├── api.md                         # API reference & contracts
 │   └── setup.md                       # Setup & deployment guide
-├── journals/                          # Weekly lab progress logs (Week 01 to 08)
-├── reports/                           # Project proposal & stage reports
+├── reports/                           # Project proposal, journals, SRS PDF & stage reports
+│   ├── journals/                      # Weekly lab progress logs (Week 01 to 08)
 │   ├── project-proposal/              # Initial project proposal & software bid
 │   ├── project-report-prototype-stage/# Mid-sem report (SRS, User Stories, DFD, Use-Case)
 │   └── project-report-final/          # End-sem report (UML, Implementation, Testing)
@@ -98,7 +98,7 @@ mkdocs serve
 |---|---|---|
 | **Software Bid** | [`reports/project-proposal/software-bid.md`](reports/project-proposal/software-bid.md) | Business justification, scope, feasibility, and risk analysis |
 | **Project Overview** | [`reports/project-proposal/project-overview.md`](reports/project-proposal/project-overview.md) | High-level system vision, modules, and architecture |
-| **Progress Journals** | [`journals/`](journals/) | Weekly progress reflections (Weeks 01–08) |
+| **Progress Journals** | [`reports/journals/`](reports/journals/) | Weekly progress reflections (Weeks 01–08) |
 | **SRS Specification** | [`reports/project-report-prototype-stage/srs.md`](reports/project-report-prototype-stage/srs.md) | Functional & non-functional requirements (IEEE 830 format) |
 | **User Stories** | [`reports/project-report-prototype-stage/user-stories.md`](reports/project-report-prototype-stage/user-stories.md) | Agile user stories with acceptance criteria |
 | **Use-Case Diagrams** | [`reports/project-report-prototype-stage/use-case-diagrams.md`](reports/project-report-prototype-stage/use-case-diagrams.md) | System use-case diagrams with detailed actor interactions |
