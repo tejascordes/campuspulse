@@ -27,9 +27,10 @@
 │   ├── api.md                         # API reference & contracts
 │   └── setup.md                       # Setup & deployment guide
 ├── journals/                          # Weekly lab progress logs (Week 01 to 08)
-├── project-proposal/                  # Initial project proposal & software bid
-├── project-report-prototype-stage/    # Mid-sem report (SRS, User Stories, DFD, Use-Case)
-├── project-report-final/              # End-sem report (UML, Implementation, Testing)
+├── reports/                           # Project proposal & stage reports
+│   ├── project-proposal/              # Initial project proposal & software bid
+│   ├── project-report-prototype-stage/# Mid-sem report (SRS, User Stories, DFD, Use-Case)
+│   └── project-report-final/          # End-sem report (UML, Implementation, Testing)
 ├── .gitignore                         # Git ignore rules
 ├── LICENSE                            # MIT License
 ├── Makefile                           # Development task runner (install, dev, build, docs)
@@ -95,16 +96,16 @@ mkdocs serve
 
 | Stage / Document | Location | Description |
 |---|---|---|
-| **Software Bid** | [`project-proposal/software-bid.md`](project-proposal/software-bid.md) | Business justification, scope, feasibility, and risk analysis |
-| **Project Overview** | [`project-proposal/project-overview.md`](project-proposal/project-overview.md) | High-level system vision, modules, and architecture |
+| **Software Bid** | [`reports/project-proposal/software-bid.md`](reports/project-proposal/software-bid.md) | Business justification, scope, feasibility, and risk analysis |
+| **Project Overview** | [`reports/project-proposal/project-overview.md`](reports/project-proposal/project-overview.md) | High-level system vision, modules, and architecture |
 | **Progress Journals** | [`journals/`](journals/) | Weekly progress reflections (Weeks 01–08) |
-| **SRS Specification** | [`project-report-prototype-stage/srs.md`](project-report-prototype-stage/srs.md) | Functional & non-functional requirements (IEEE 830 format) |
-| **User Stories** | [`project-report-prototype-stage/user-stories.md`](project-report-prototype-stage/user-stories.md) | Agile user stories with acceptance criteria |
-| **Use-Case Diagrams** | [`project-report-prototype-stage/use-case-diagrams.md`](project-report-prototype-stage/use-case-diagrams.md) | System use-case diagrams with detailed actor interactions |
-| **Data Flow Diagrams** | [`project-report-prototype-stage/dfd-levels.md`](project-report-prototype-stage/dfd-levels.md) | DFD Level 0 (Context), Level 1, and Level 2 decompositions |
-| **UML Models** | [`project-report-final/uml-diagrams.md`](project-report-final/uml-diagrams.md) | Class, Sequence, Collaboration, and State Chart diagrams |
-| **Implementation** | [`project-report-final/implementation.md`](project-report-final/implementation.md) | Complete codebase architecture, state flow, and database models |
-| **Testing & QA** | [`project-report-final/testing.md`](project-report-final/testing.md) | Test plan, test cases matrix, and bundle performance metrics |
+| **SRS Specification** | [`reports/project-report-prototype-stage/srs.md`](reports/project-report-prototype-stage/srs.md) | Functional & non-functional requirements (IEEE 830 format) |
+| **User Stories** | [`reports/project-report-prototype-stage/user-stories.md`](reports/project-report-prototype-stage/user-stories.md) | Agile user stories with acceptance criteria |
+| **Use-Case Diagrams** | [`reports/project-report-prototype-stage/use-case-diagrams.md`](reports/project-report-prototype-stage/use-case-diagrams.md) | System use-case diagrams with detailed actor interactions |
+| **Data Flow Diagrams** | [`reports/project-report-prototype-stage/dfd-levels.md`](reports/project-report-prototype-stage/dfd-levels.md) | DFD Level 0 (Context), Level 1, and Level 2 decompositions |
+| **UML Models** | [`reports/project-report-final/uml-diagrams.md`](reports/project-report-final/uml-diagrams.md) | Class, Sequence, Collaboration, and State Chart diagrams |
+| **Implementation** | [`reports/project-report-final/implementation.md`](reports/project-report-final/implementation.md) | Complete codebase architecture, state flow, and database models |
+| **Testing & QA** | [`reports/project-report-final/testing.md`](reports/project-report-final/testing.md) | Test plan, test cases matrix, and bundle performance metrics |
 
 ---
 
